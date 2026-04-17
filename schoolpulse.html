@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SchoolPulse — System Documentation Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue:    #2563eb;
+  --green:   #059669;
+  --red:     #dc2626;
+  --yellow:  #d97706;
+  --purple:  #7c3aed;
+  --cyan:    #0891b2;
+  --indigo:  #6366f1;
+  --slate-50:  #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+  --gray-50:   #f9fafb;
+  --gray-100:  #f3f4f6;
+  --gray-200:  #e5e7eb;
+  --gray-400:  #9ca3af;
+  --gray-500:  #6b7280;
+  --gray-600:  #4b5563;
+  --gray-700:  #374151;
+  --gray-800:  #1f2937;
+  --font: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'DM Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  color: var(--gray-800);
+  line-height: 1.7;
+  background: #fff;
+  font-size: 16px;
+}
+
+/* ── Print bar ── */
+#print-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(135deg, var(--slate-800) 0%, var(--slate-700) 100%);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+#print-bar span {
+  color: var(--slate-200);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+#print-bar button {
+  background: linear-gradient(135deg, var(--blue) 0%, #1d4ed8 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(37,99,235,0.3);
+  transition: transform 0.15s, box-shadow 0.15s;
+  letter-spacing: 0.01em;
+}
+#print-bar button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(37,99,235,0.4);
+}
+
+/* ── Cover ── */
+.cover {
+  background: linear-gradient(135deg, var(--slate-900) 0%, var(--slate-800) 50%, var(--slate-700) 100%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 15px;
+  text-align: center;
+  padding: 36px;
+  min-height: 100vh;
+}
+.cover-logo {
+  width: 140px; height: 140px;
+  border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.3);
+  background: var(--slate-700);
+  margin: 0 auto 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 64px;
+}
+.cover h1 { font-size: 36px; font-weight: 800; color: #fff; margin: 8px 0 4px; }
+.cover h2 { font-size: 20px; font-weight: 500; color: var(--slate-400); margin: 4px 0; }
+.cover p  { font-size: 14px; color: #cbd5e1; max-width: 85%; line-height: 1.5; margin: 8px auto 0; }
+.cover p span { color: #60a5fa; }
+
+.cover-section {
+  background: var(--slate-900);
+  border-radius: 10px;
+  padding: 18px 20px;
+  width: 100%;
+  border: 1px solid rgba(148,163,184,0.25);
+}
+.cover-section h3 { text-align: center; color: #fff; font-size: 20px; font-weight: 700; margin: 0 0 14px; }
+
+.cover-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cover-card {
+  background: #1e2d45;
+  border-radius: 8px;
+  padding: 14px 12px;
+  text-align: center;
+  border: 1px solid rgba(148,163,184,0.15);
+}
+.cover-card-icon {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 8px;
+  font-size: 22px;
+}
+.cover-card h4 { color: #fff; font-size: 15px; font-weight: 700; margin: 5px 0 4px; }
+.cover-card p  { color: #cbd5e1; font-size: 12px; margin: 0; }
+
+.cover-contact { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.contact-item { text-align: center; }
+.contact-item .icon { font-size: 26px; display: block; margin-bottom: 6px; }
+.contact-item h5 { color: #fff; font-size: 13px; font-weight: 700; margin: 0 0 3px; }
+.contact-item .val { font-size: 12px; font-weight: 600; }
+.contact-item .sub { color: var(--slate-400); font-size: 10px; margin: 2px 0 0; }
+
+/* ── Body ── */
+.body { max-width: 1200px; margin: 0 auto; padding: 30px 20px; background: #fff; }
+
+/* ── Section ── */
+.section { margin-bottom: 50px; padding: 20px 0; }
+
+.section-h {
+  color: var(--slate-800);
+  border-bottom: 3px solid var(--blue);
+  padding-bottom: 12px;
+  margin-bottom: 24px;
+  font-size: 1.75em;
+  margin-top: 0;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.section-h .num { color: var(--blue); }
+
+/* ── TOC ── */
+.toc {
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-radius: 12px;
+  padding: 30px;
+  margin-bottom: 40px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.toc h3 {
+  font-size: 2em;
+  margin-bottom: 24px;
+  color: var(--slate-800);
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.toc ul {
+  list-style: none;
+  padding-left: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+}
+.toc a {
+  text-decoration: none;
+  color: var(--blue);
+  display: block;
+  padding: 8px 12px;
+  font-size: 1.05em;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: background 0.2s, padding-left 0.2s;
+  margin-bottom: 4px;
+}
+.toc a:hover { background: #eff6ff; padding-left: 16px; }
+
+/* ── Info box ── */
+.info-box {
+  border-left: 4px solid var(--blue);
+  padding: 16px 20px;
+  margin: 16px 0;
+  background: #eff6ff;
+  border-radius: 0 8px 8px 0;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+.info-box h4 {
+  color: var(--slate-800);
+  margin: 0 0 12px;
+  font-size: 1.05em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.info-box .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.info-box ul { margin: 0; padding-left: 20px; font-size: 0.875em; line-height: 1.7; }
+.info-box li { margin-bottom: 6px; }
+
+/* ── Stat cards ── */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+.stat-card {
+  border: 1px solid var(--slate-200);
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.12); }
+.stat-card .icon { font-size: 2em; margin-bottom: 8px; }
+.stat-card h5 { margin: 0 0 6px; font-size: 0.95em; font-weight: 700; color: var(--slate-800); }
+.stat-card p  { margin: 0; font-size: 0.85em; color: var(--gray-500); line-height: 1.5; }
+
+/* ── Platform cards ── */
+.platform-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin: 20px 0; }
+.platform-card {
+  border: 1px solid var(--slate-200);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.platform-card:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.1); }
+.platform-card .icon { text-align: center; font-size: 36px; margin-bottom: 12px; }
+.platform-card h4 {
+  text-align: center;
+  margin: 0 0 14px;
+  font-size: 1.15em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.platform-card ul { margin: 0; padding-left: 20px; }
+.platform-card li { font-size: 0.875em; color: var(--gray-700); margin-bottom: 6px; line-height: 1.6; }
+
+/* ── Role section ── */
+.role-header {
+  border: 1px solid var(--slate-200);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 32px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+}
+.role-header h3 { color: var(--slate-800); margin: 0 0 10px; font-size: 1.4em; font-weight: 700; letter-spacing: -0.02em; }
+.role-header p  { margin: 0 0 14px; color: var(--gray-700); font-size: 0.95em; line-height: 1.7; }
+
+/* ── Badges ── */
+.badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 0.8em;
+  font-weight: 700;
+  margin: 4px 6px 4px 0;
+  letter-spacing: 0.01em;
+}
+.badge-danger  { background: #fee2e2; color: #dc2626; border: 1px solid #dc262620; }
+.badge-warning { background: #fef3c7; color: #d97706; border: 1px solid #d9770620; }
+.badge-success { background: #dcfce7; color: #059669; border: 1px solid #05966920; }
+.badge-primary { background: #dbeafe; color: #2563eb; border: 1px solid #2563eb20; }
+.badge-cyan    { background: #cffafe; color: #0891b2; border: 1px solid #0891b220; }
+.badge-gray    { background: #f3f4f6; color: #6b7280; border: 1px solid #6b728020; }
+
+/* ── Web screen card ── */
+.web-screen-card {
+  border: 1px solid var(--slate-200);
+  border-radius: 12px;
+  padding: 32px;
+  background: #fff;
+  margin-bottom: 28px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+  transition: transform 0.2s;
+}
+.web-screen-card:hover { transform: translateY(-1px); }
+.web-screen-card h3 {
+  margin: 0 0 8px;
+  color: var(--slate-800);
+  font-size: 1.35em;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+.web-screen-card .desc { margin: 0 0 20px; color: var(--gray-600); font-size: 0.95em; line-height: 1.7; }
+.web-screen-card .what-label { margin: 0 0 12px; font-weight: 700; font-size: 1em; color: var(--slate-800); letter-spacing: -0.01em; }
+.web-screen-card ul { margin: 0; padding-left: 24px; list-style-type: disc; }
+.web-screen-card li { font-size: 0.9em; color: var(--gray-700); margin-bottom: 8px; line-height: 1.7; }
+.web-screen-card .access-label { margin: 20px 0 10px; font-weight: 700; font-size: 1em; color: var(--slate-800); }
+
+/* ── Mobile 2-col grid ── */
+.mobile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+.mobile-single { display: grid; grid-template-columns: 1fr; gap: 20px; margin-bottom: 24px; }
+
+.screen-card {
+  border: 1px solid var(--slate-200);
+  border-radius: 12px;
+  padding: 24px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  transition: transform 0.2s;
+}
+.screen-card:hover { transform: translateY(-2px); }
+.screen-card h4 { margin: 0 0 10px; color: var(--slate-800); font-size: 1.1em; font-weight: 700; line-height: 1.4; }
+.screen-card .desc {
+  margin: 0 0 16px;
+  color: var(--gray-600);
+  font-size: 0.9em;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  line-clamp: 3;
+  overflow: hidden;
+}
+.screen-card ul { margin: 8px 0 0; padding-left: 20px; list-style-type: disc; }
+.screen-card li { font-size: 0.875em; color: var(--gray-700); margin-bottom: 6px; line-height: 1.6; }
+
+/* ── Screenshot wrapper ── */
+.screenshot-wrap {
+  text-align: center;
+  margin: 8px 0;
+}
+.screenshot-wrap .img-wrap {
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--slate-200);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+}
+.screenshot-wrap img {
+  width: 100%; height: auto; display: block; object-fit: fill;
+}
+.screenshot-wrap .caption {
+  font-size: 0.875em;
+  color: var(--gray-500);
+  margin: 8px 0 0;
+  font-style: italic;
+  line-height: 1.5;
+}
+.screenshot-fallback {
+  border-radius: 12px;
+  padding: 24px 16px;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #334155;
+  background: #1e293b;
+}
+.screenshot-fallback p {
+  color: var(--slate-400);
+  font-size: 11px;
+  margin: 12px 0 0;
+  font-style: italic;
+  text-align: center;
+  line-height: 1.5;
+}
+.screenshot-fallback code {
+  background: var(--slate-900);
+  padding: 3px 8px;
+  border-radius: 4px;
+  color: #60a5fa;
+  font-size: 10px;
+  font-family: var(--mono);
+}
+
+/* ── Phone mockup ── */
+.phone-mock {
+  background: var(--slate-900);
+  border-radius: 20px;
+  padding: 12px 10px;
+  border: 2px solid var(--slate-700);
+  width: 100%;
+  max-width: 240px;
+  margin: 0 auto;
+}
+.phone-mock-header {
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+.phone-mock-header span { color: #fff; font-size: 12px; font-weight: 700; }
+.phone-mock-row {
+  background: var(--slate-800);
+  border-radius: 6px;
+  padding: 7px 10px;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.phone-mock-row .ri { font-size: 14px; }
+.phone-mock-row .rl { color: var(--slate-400); font-size: 11px; }
+
+/* ── Web mockup ── */
+.web-mock {
+  background: var(--slate-50);
+  border-radius: 8px;
+  border: 1px solid var(--slate-200);
+  overflow: hidden;
+  width: 100%;
+}
+.web-mock-header { padding: 8px 12px; }
+.web-mock-header span { color: #fff; font-size: 12px; font-weight: 700; }
+.web-mock-body { padding: 10px 12px; }
+.web-mock-row {
+  background: #fff;
+  border-radius: 4px;
+  padding: 6px 10px;
+  margin-bottom: 6px;
+  border: 1px solid var(--slate-200);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.web-mock-row .ri { font-size: 14px; }
+.web-mock-row .rinfo { flex: 1; }
+.web-mock-row .rinfo .rlabel { font-size: 11px; font-weight: 600; color: var(--slate-800); }
+.web-mock-row .rinfo .rsub   { font-size: 10px; color: var(--slate-400); }
+.web-mock-badge { font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 10px; white-space: nowrap; }
+
+/* ── Offline section ── */
+.offline-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+.offline-card {
+  border: 1px solid var(--slate-200);
+  border-radius: 8px;
+  padding: 16px;
+}
+.offline-card .icon { text-align: center; font-size: 28px; margin-bottom: 8px; }
+.offline-card h4 { text-align: center; margin: 0 0 10px; font-size: 1em; }
+.offline-card ul { margin: 0; padding-left: 16px; }
+.offline-card li { font-size: 0.8em; color: var(--gray-700); margin-bottom: 3px; }
+
+/* ── Tech stack ── */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+.tech-card {
+  border: 1px solid var(--slate-200);
+  border-radius: 8px;
+  padding: 16px;
+}
+.tech-card .icon { text-align: center; font-size: 24px; margin-bottom: 6px; }
+.tech-card h4 { text-align: center; margin: 0 0 10px; font-size: 0.95em; font-weight: 700; }
+.tech-card ul { margin: 0; padding-left: 16px; }
+.tech-card li { font-size: 0.78em; color: var(--gray-700); margin-bottom: 3px; }
+
+/* ── Footer CTA ── */
+.footer-cta {
+  background: linear-gradient(135deg, var(--slate-800), var(--slate-700));
+  border-radius: 12px;
+  padding: 28px 32px;
+  margin-top: 32px;
+  color: #fff;
+  text-align: center;
+}
+.footer-cta h3 { color: #fff; font-size: 1.4em; margin: 0 0 8px; }
+.footer-cta p  { color: var(--slate-400); margin: 0 0 20px; font-size: 0.9em; }
+.footer-cta .contact-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+/* ── Page break helpers ── */
+.page-break { margin-top: 10px; }
+
+/* ── Print styles ── */
+@media print {
+  @page { size: A4 portrait; margin: 0.5in; }
+  @page :first { margin: 0; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  #print-bar { display: none !important; }
+  .cover {
+    page-break-after: always;
+    break-after: always;
+    min-height: 297mm !important;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%) !important;
+  }
+  .toc { page-break-after: always; break-after: always; }
+  .page-break { page-break-before: always; break-before: always; }
+  .screen-card, .web-screen-card, .no-break { page-break-inside: avoid; break-inside: avoid; }
+  h1,h2,h3,h4,h5,h6 { page-break-after: avoid; break-after: avoid; }
+  img { max-width: 100% !important; page-break-inside: avoid; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── Sticky Print Bar ── -->
+<div id="print-bar">
+  <span>SchoolPulse — System Documentation Report</span>
+  <button onclick="window.print()">📄 Export as PDF</button>
+</div>
+
+<!-- ════════════════════ COVER ════════════════════ -->
+<div class="cover">
+  <div style="width:100%">
+    <div class="cover-logo">🎓</div>
+    <h1>SchoolPulse</h1>
+    <h2>Smart School Management Platform</h2>
+    <p>
+      Complete School Management Solution — Android App + Web Admin Portal + Public Website<br>
+      <span>Connecting Students, Teachers, Parents and Admins in One Platform</span>
+    </p>
+  </div>
+
+  <div class="cover-section">
+    <h3>Why Choose SchoolPulse?</h3>
+    <div class="cover-grid">
+      <div class="cover-card">
+        <div class="cover-card-icon" style="background:#2563eb">📶</div>
+        <h4>Works Offline</h4>
+        <p>Full functionality without internet — 4 queues, nothing lost</p>
+      </div>
+      <div class="cover-card">
+        <div class="cover-card-icon" style="background:#d97706">📱</div>
+        <h4>Mobile First</h4>
+        <p>Native Android app for students, teachers, and parents</p>
+      </div>
+      <div class="cover-card">
+        <div class="cover-card-icon" style="background:#059669">🌐</div>
+        <h4>Public Website</h4>
+        <p>Built-in school portal — no separate deployment needed</p>
+      </div>
+      <div class="cover-card">
+        <div class="cover-card-icon" style="background:#7c3aed">🔒</div>
+        <h4>Secure &amp; Reliable</h4>
+        <p>JWT auth, role-based access, enterprise-grade protection</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-section">
+    <h3>Get Started Today</h3>
+    <div style="background:#1e2d45;border-radius:8px;padding:14px;border:1px solid rgba(148,163,184,0.15)">
+      <div class="cover-contact">
+        <div class="contact-item">
+          <span class="icon">🌐</span>
+          <h5>Website</h5>
+          <span class="val" style="color:#60a5fa">www.schoolpulse.in</span>
+        </div>
+        <div class="contact-item">
+          <span class="icon">📞</span>
+          <h5>Phone</h5>
+          <span class="val" style="color:#34d399">+91 9706290998</span>
+          <p class="sub">Mon-Sat, 9AM-6PM</p>
+        </div>
+        <div class="contact-item">
+          <span class="icon">✉️</span>
+          <h5>Email</h5>
+          <span class="val" style="color:#fbbf24">support@schoolpulse.in</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ BODY ════════════════════ -->
+<div class="body">
+
+  <!-- TOC -->
+  <div class="toc">
+    <h3>📑 Table of Contents</h3>
+    <ul>
+      <li><a href="#overview">1. System Overview</a></li>
+      <li><a href="#platforms">2. Platform Architecture</a></li>
+      <li><a href="#admin">3. Admin Portal</a></li>
+      <li><a href="#teacher">4. Teacher App (Android)</a></li>
+      <li><a href="#student">5. Student App (Android)</a></li>
+      <li><a href="#parent">6. Parent App (Android)</a></li>
+      <li><a href="#applicant">7. Applicant Portal (Web)</a></li>
+      <li><a href="#public">8. Public School Website</a></li>
+      <li><a href="#offline">9. Offline-First Architecture</a></li>
+      <li><a href="#tech">10. Technology Stack</a></li>
+    </ul>
+  </div>
+
+  <!-- ── 1. Overview ── -->
+  <div class="section page-break" id="overview">
+    <h2 class="section-h"><span class="num">1.</span> System Overview</h2>
+    <p style="margin:0 0 16px;line-height:1.7;font-size:1em;color:var(--gray-700)">
+      SchoolPulse is a complete school management ecosystem connecting students, teachers, parents,
+      and administrators through one shared backend. It ships as three products: a native Android app,
+      a web admin panel, and a public school website — all powered by the same REST API.
+    </p>
+    <div class="info-box">
+      <h4>💡 What Makes SchoolPulse Different</h4>
+      <div class="info-grid">
+        <ul>
+          <li><strong>Offline-First Android App:</strong> 4 separate queues, nothing is ever lost</li>
+          <li><strong>Real-Time Messaging:</strong> WhatsApp-style channels with polls and read receipts</li>
+          <li><strong>Complete Admissions:</strong> Online application to enrollment in one pipeline</li>
+          <li><strong>Deep Fee Management:</strong> Configure, generate, collect, receipt, track defaulters</li>
+        </ul>
+        <ul>
+          <li><strong>Built-in Public Website:</strong> School portal, gallery, news, calendar — no extra deployment</li>
+          <li><strong>Multi-Role Support:</strong> 5 distinct user types with role-based dashboards</li>
+          <li><strong>Smart Caching:</strong> 8 pre-cache services for instant screen loads on Android</li>
+          <li><strong>IST Timezone Aware:</strong> Correct event dates for Indian schools</li>
+        </ul>
+      </div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="icon">👥</div><h5>Multi-Role</h5><p>5 user types</p></div>
+      <div class="stat-card"><div class="icon">📱</div><h5>Android App</h5><p>Offline-first</p></div>
+      <div class="stat-card"><div class="icon">🌐</div><h5>Web Portal</h5><p>Admin + public site</p></div>
+      <div class="stat-card"><div class="icon">📊</div><h5>Live Reports</h5><p>CSV export + print</p></div>
+      <div class="stat-card"><div class="icon">🔔</div><h5>Push Alerts</h5><p>Firebase FCM</p></div>
+      <div class="stat-card"><div class="icon">📶</div><h5>Offline Ready</h5><p>4 queues + WorkManager</p></div>
+    </div>
+  </div>
+
+  <!-- ── 2. Platform Architecture ── -->
+  <div class="section page-break" id="platforms">
+    <h2 class="section-h"><span class="num">2.</span> Platform Architecture</h2>
+    <p style="margin:0 0 20px;font-size:1em;line-height:1.7;color:var(--gray-700)">
+      All three products share one backend. Firebase handles push notifications. The Android app
+      uses WorkManager for background sync every 15 minutes even when the app is closed.
+    </p>
+    <div class="platform-grid">
+      <div class="platform-card" style="background:#eff6ff;border-top:4px solid #2563eb">
+        <div class="icon">📱</div>
+        <h4 style="color:#2563eb">Android App</h4>
+        <ul>
+          <li>Students, Teachers, Parents</li>
+          <li>Offline-first with 4 queues</li>
+          <li>WorkManager background sync</li>
+          <li>Firebase push notifications</li>
+          <li>8 pre-cache services</li>
+          <li>Neumorphic UI design</li>
+        </ul>
+      </div>
+      <div class="platform-card" style="background:#f0fdf4;border-top:4px solid #059669">
+        <div class="icon">🖥️</div>
+        <h4 style="color:#059669">Web Admin Portal</h4>
+        <ul>
+          <li>Admin full control panel</li>
+          <li>Admissions pipeline</li>
+          <li>Fee management</li>
+          <li>Attendance &amp; reports</li>
+          <li>Content management</li>
+          <li>Timetable &amp; exams</li>
+        </ul>
+      </div>
+      <div class="platform-card" style="background:#faf5ff;border-top:4px solid #7c3aed">
+        <div class="icon">🌐</div>
+        <h4 style="color:#7c3aed">Public Website</h4>
+        <ul>
+          <li>School landing page</li>
+          <li>News &amp; articles</li>
+          <li>Photo gallery</li>
+          <li>School calendar</li>
+          <li>Facilities showcase</li>
+          <li>Online admission form</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════ 3. ADMIN PORTAL ════════════════════ -->
+  <div class="section page-break" id="admin">
+    <h2 class="section-h"><span class="num">3.</span> Admin Portal (Web)</h2>
+    <div class="role-header" style="background:#fff5f5;border-left:5px solid #dc2626">
+      <h3>🏫 Admin Portal (Web)</h3>
+      <p>Full control over all school operations. The admin web portal is the command centre — managing students, teachers, admissions, fees, attendance, timetable, exams, events, announcements, gallery, achievements, and reports from one dashboard.</p>
+      <div>
+        <span class="badge badge-danger">Complete System Access</span>
+        <span class="badge badge-danger">All Reports</span>
+        <span class="badge badge-danger">Fee Management</span>
+        <span class="badge badge-danger">User Management</span>
+        <span class="badge badge-danger">Content Control</span>
+      </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="web-screen-card" style="border-left:4px solid #dc2626">
+      <h3>Admin Dashboard</h3>
+      <p class="desc">Live snapshot of the school — total students, teachers, classes, sections, pending admissions, fee collection, defaulters, and pending leave requests. All stats fetched in parallel using Promise.all.</p>
+      <div class="screenshot-wrap">
+        <div class="screenshot-fallback">
+          <div class="web-mock">
+            <div class="web-mock-header" style="background:#dc2626"><span>Admin Dashboard</span></div>
+            <div class="web-mock-body">
+              <div class="web-mock-row"><span class="ri">👥</span><div class="rinfo"><div class="rlabel">Total Students</div><div class="rsub">Enrolled</div></div><span class="web-mock-badge" style="background:#dbeafe;color:#2563eb">342</span></div>
+              <div class="web-mock-row"><span class="ri">👩‍🏫</span><div class="rinfo"><div class="rlabel">Teachers</div><div class="rsub">Active staff</div></div><span class="web-mock-badge" style="background:#dcfce7;color:#059669">28</span></div>
+              <div class="web-mock-row"><span class="ri">💰</span><div class="rinfo"><div class="rlabel">Fee Collection</div><div class="rsub">This month</div></div><span class="web-mock-badge" style="background:#fef3c7;color:#d97706">₹1.2L</span></div>
+              <div class="web-mock-row"><span class="ri">📋</span><div class="rinfo"><div class="rlabel">Pending Leaves</div><div class="rsub">Awaiting approval</div></div><span class="web-mock-badge" style="background:#fee2e2;color:#dc2626">5</span></div>
+            </div>
+          </div>
+          <p>📷 Screenshot: <code>/screenshots/admin/dashboard.png</code></p>
+        </div>
+        <p class="caption">Admin Dashboard — live school statistics</p>
+      </div>
+      <p class="what-label">What It Does:</p>
+      <ul>
+        <li>Quick stats: students, teachers, classes, sections</li>
+        <li>Finance overview: fee collection, defaulters, pending admissions</li>
+        <li>Pending leave requests count with navigation shortcuts</li>
+        <li>Recent activity feed showing latest actions</li>
+        <li>Attendance overview: present %, absent %, monthly average</li>
+        <li>Quick action shortcuts to all modules</li>
+      </ul>
+    </div>
+
+    <!-- Admissions Pipeline -->
+    <div class="web-screen-card" style="border-left:4px solid #dc2626">
+      <h3>Admissions Pipeline</h3>
+      <p class="desc">Full online admissions from application to student enrollment. 5-stage pipeline with live badge counts. One-click admit creates the student account and collects admission fee.</p>
+      <div class="screenshot-wrap">
+        <div class="screenshot-fallback">
+          <div class="web-mock">
+            <div class="web-mock-header" style="background:#9333ea"><span>Admissions</span></div>
+            <div class="web-mock-body">
+              <div class="web-mock-row"><span class="ri">📝</span><div class="rinfo"><div class="rlabel">Sneha Gupta</div><div class="rsub">Applied for Class 6</div></div><span class="web-mock-badge" style="background:#fef3c7;color:#d97706">Pending</span></div>
+              <div class="web-mock-row"><span class="ri">📝</span><div class="rinfo"><div class="rlabel">Rohan Das</div><div class="rsub">Applied for Class 9</div></div><span class="web-mock-badge" style="background:#dbeafe;color:#2563eb">Under Review</span></div>
+              <div class="web-mock-row"><span class="ri">📝</span><div class="rinfo"><div class="rlabel">Meera Singh</div><div class="rsub">Applied for Class 11</div></div><span class="web-mock-badge" style="background:#dcfce7;color:#059669">Approved</span></div>
+            </div>
+          </div>
+          <p>📷 Screenshot: <code>/screenshots/admin/admissions.png</code></p>
+        </div>
+        <p class="caption">Admissions Pipeline — 5-stage workflow</p>
+      </div>
+      <p class="what-label">What It Does:</p>
+      <ul>
+        <li>Pending → Under Review → Approved → Admitted / Rejected</li>
+        <li>Live counts per stage shown as badges on tabs</li>
+        <li>View full application with uploaded documents</li>
+        <li>One-click admit: assigns class, section, roll number</li>
+        <li>Admission fee collected on admit with receipt generation</li>
+        <li>Re-admission workflow for returning students</li>
+      </ul>
+    </div>
+
+    <!-- Fee Management -->
+    <div class="web-screen-card" style="border-left:4px solid #dc2626">
+      <h3>Fee Management</h3>
+      <p class="desc">The most complex module — configure fee types, generate structures per class, record payments, print receipts, and track defaulters. Bulk payment pays all pending fees with one shared receipt number.</p>
+      <div class="screenshot-wrap">
+        <div class="screenshot-fallback">
+          <div class="web-mock">
+            <div class="web-mock-header" style="background:#16a34a"><span>Fee Management</span></div>
+            <div class="web-mock-body">
+              <div class="web-mock-row"><span class="ri">💰</span><div class="rinfo"><div class="rlabel">Tuition Fee</div><div class="rsub">Due: ₹8,500</div></div><span class="web-mock-badge" style="background:#fee2e2;color:#dc2626">Overdue</span></div>
+              <div class="web-mock-row"><span class="ri">💰</span><div class="rinfo"><div class="rlabel">Exam Fee</div><div class="rsub">Due: ₹1,200</div></div><span class="web-mock-badge" style="background:#fef3c7;color:#d97706">Pending</span></div>
+              <div class="web-mock-row"><span class="ri">✅</span><div class="rinfo"><div class="rlabel">Admission Fee</div><div class="rsub">Paid: ₹2,000</div></div><span class="web-mock-badge" style="background:#dcfce7;color:#059669">Paid</span></div>
+            </div>
+          </div>
+          <p>📷 Screenshot: <code>/screenshots/admin/fees.png</code></p>
+        </div>
+        <p class="caption">Fee Management — student fees with payment recording</p>
+      </div>
+      <p class="what-label">What It Does:</p>
+      <ul>
+        <li>Fee configuration by type, class, student type, stream</li>
+        <li>Generate for one class or all classes at once</li>
+        <li>Conflict detection before overriding existing structures</li>
+        <li>Pay individual fee or all pending in one click</li>
+        <li>Defaulters list: filter by 30/60/90 days overdue</li>
+        <li>Print receipt opens in new tab; CSV export available</li>
+      </ul>
+    </div>
+
+    <!-- Attendance Reports -->
+    <div class="web-screen-card" style="border-left:4px solid #dc2626">
+      <h3>Attendance Reports</h3>
+      <p class="desc">Three report types: monthly attendance, low-attendance alerts, and teacher statistics. All reports are exportable to CSV and printable. Attendance is marked by teachers via the Android app.</p>
+      <div class="screenshot-wrap">
+        <div class="screenshot-fallback">
+          <div class="web-mock">
+            <div class="web-mock-header" style="background:#f59e0b"><span>Reports</span></div>
+            <div class="web-mock-body">
+              <div class="web-mock-row"><span class="ri">📊</span><div class="rinfo"><div class="rlabel">Monthly Report</div><div class="rsub">Class 10-A | Apr 2026</div></div><span class="web-mock-badge" style="background:#dcfce7;color:#059669">CSV</span></div>
+              <div class="web-mock-row"><span class="ri">⚠️</span><div class="rinfo"><div class="rlabel">Low Attendance</div><div class="rsub">Below 75% threshold</div></div><span class="web-mock-badge" style="background:#fee2e2;color:#dc2626">12 students</span></div>
+              <div class="web-mock-row"><span class="ri">👩‍🏫</span><div class="rinfo"><div class="rlabel">Teacher Stats</div><div class="rsub">Days marked per teacher</div></div><span class="web-mock-badge" style="background:#dbeafe;color:#2563eb">Live</span></div>
+            </div>
+          </div>
+          <p>📷 Screenshot: <code>/screenshots/admin/reports.png</code></p>
+        </div>
+        <p class="caption">Attendance Reports — monthly, low-attendance, teacher stats</p>
+      </div>
+      <p class="what-label">What It Does:</p>
+      <ul>
+        <li>Monthly report: per-student attendance % with color-coded rows</li>
+        <li>Low-attendance alert with configurable threshold (50–85%)</li>
+        <li>Teacher statistics: days marked per teacher per section</li>
+        <li>Auto date range from first attendance date for selected section</li>
+        <li>Export to CSV; print preview with formatted layout</li>
+        <li>Summary stats: avg attendance, below 75%, critical below 60%</li>
+      </ul>
+    </div>
+
+    <!-- Timetable -->
+    <div class="web-screen-card" style="border-left:4px solid #dc2626">
+      <h3>Timetable Management</h3>
+      <p class="desc">Create and manage class schedules with weekly and daily views. Conflict detection prevents double-booking teachers. Supports break periods (short, long, lunch).</p>
+      <div class="screenshot-wrap">
+        <div class="screenshot-fallback">
+          <div class="web-mock">
+            <div class="web-mock-header" style="background:#3b82f6"><span>Timetable</span></div>
+            <div class="web-mock-body">
+              <div class="web-mock-row"><span class="ri">📚</span><div class="rinfo"><div class="rlabel">Period 1 — Mathematics</div><div class="rsub">Mon | Room 101 | Rajesh Kumar</div></div><span class="web-mock-badge" style="background:#dbeafe;color:#2563eb">8:00 AM</span></div>
+              <div class="web-mock-row"><span class="ri">📚</span><div class="rinfo"><div class="rlabel">Period 2 — English</div><div class="rsub">Mon | Room 101 | Sunita Sharma</div></div><span class="web-mock-badge" style="background:#dbeafe;color:#2563eb">9:00 AM</span></div>
+              <div class="web-mock-row"><span class="ri">☕</span><div class="rinfo"><div class="rlabel">Short Break</div><div class="rsub">Mon | 10:00 AM</div></div><span class="web-mock-badge" style="background:#fef3c7;color:#d97706">Break</span></div>
+            </div>
+          </div>
+          <p>📷 Screenshot: <code>/screenshots/admin/timetable.png</code></p>
+        </div>
+        <p class="caption">Timetable Management — weekly grid with conflict detection</p>
+      </div>
+      <p class="what-label">What It Does:</p>
+      <ul>
+        <li>Weekly grid view and daily list view</li>
+        <li>Add subjects, teachers, room numbers per period</li>
+        <li>Break periods: Short Break, Long Break, Lunch Break</li>
+        <li>Teacher conflict detection — highlights busy teachers</li>
+        <li>Auto-fill room number from section settings</li>
+        <li>Filter by academic year, class, and section</li>
+      </ul>
+    </div>
+
+    <!-- Examinations -->
+    <div class="web-screen-card" style="border-left:4px solid #dc2626">
+      <h3>Examinations</h3>
+      <p class="desc">Create exams, schedule subjects per class, enter marks, and publish results. Supports Unit Tests, Half-Yearly, Annual, and Class Tests. Grade scales and exam shifts configurable.</p>
+      <div class="screenshot-wrap">
+        <div class="screenshot-fallback">
+          <div class="web-mock">
+            <div class="web-mock-header" style="background:#6366f1"><span>Examinations</span></div>
+            <div class="web-mock-body">
+              <div class="web-mock-row"><span class="ri">📝</span><div class="rinfo"><div class="rlabel">Half-Yearly Exam 2026</div><div class="rsub">All Classes | 15 Mar – 25 Mar</div></div><span class="web-mock-badge" style="background:#dcfce7;color:#059669">Published</span></div>
+              <div class="web-mock-row"><span class="ri">📝</span><div class="rinfo"><div class="rlabel">Unit Test 1</div><div class="rsub">Class 10 | 10 Feb – 12 Feb</div></div><span class="web-mock-badge" style="background:#dbeafe;color:#2563eb">Completed</span></div>
+              <div class="web-mock-row"><span class="ri">📝</span><div class="rinfo"><div class="rlabel">Annual Exam 2026</div><div class="rsub">All Classes | 1 Apr – 15 Apr</div></div><span class="web-mock-badge" style="background:#fef3c7;color:#d97706">Upcoming</span></div>
+            </div>
+          </div>
+          <p>📷 Screenshot: <code>/screenshots/admin/examinations.png</code></p>
+        </div>
+        <p class="caption">Examinations — schedule, marks entry, result publishing</p>
+      </div>
+      <p class="what-label">What It Does:</p>
+      <ul>
+        <li>Create exams: Unit Test, Half-Yearly, Annual, Class Test, Assignment</li>
+        <li>Schedule subjects with date, shift/time, room, invigilators</li>
+        <li>Mark entry per student with absent flag support</li>
+        <li>Publish results per class independently</li>
+        <li>Grade scales configurable by class level range</li>
+        <li>Exam routine: preview, PDF download, Excel export</li>
+      </ul>
+    </div>
+
+    <!-- Leave Management -->
+    <div class="web-screen-card" style="border-left:4px solid #dc2626">
+      <h3>Leave Management</h3>
+      <p class="desc">Apply, review, approve, and reject student leave requests. Approving a leave automatically marks attendance as Present for the leave period.</p>
+      <div class="screenshot-wrap">
+        <div class="screenshot-fallback">
+          <div class="web-mock">
+            <div class="web-mock-header" style="background:#ec4899"><span>Leaves</span></div>
+            <div class="web-mock-body">
+              <div class="web-mock-row"><span class="ri">🏖️</span><div class="rinfo"><div class="rlabel">Rahul Sharma</div><div class="rsub">Medical | 10–12 Apr</div></div><span class="web-mock-badge" style="background:#fef3c7;color:#d97706">Pending</span></div>
+              <div class="web-mock-row"><span class="ri">✅</span><div class="rinfo"><div class="rlabel">Priya Patel</div><div class="rsub">Family | 5–6 Apr</div></div><span class="web-mock-badge" style="background:#dcfce7;color:#059669">Approved</span></div>
+              <div class="web-mock-row"><span class="ri">❌</span><div class="rinfo"><div class="rlabel">Amit Kumar</div><div class="rsub">Personal | 3 Apr</div></div><span class="web-mock-badge" style="background:#fee2e2;color:#dc2626">Rejected</span></div>
+            </div>
+          </div>
+          <p>📷 Screenshot: <code>/screenshots/admin/leaves.png</code></p>
+        </div>
+        <p class="caption">Leave Management — apply, approve, reject with auto-attendance</p>
+      </div>
+      <p class="what-label">What It Does:</p>
+      <ul>
+        <li>Apply leave for any student with type, dates, and reason</li>
+        <li>Leave types: Medical, Personal, Family, Emergency, Other</li>
+        <li>Tabs: All, Pending, Approved, Rejected with live counts</li>
+        <li>Approve with comment — auto-marks attendance as Present</li>
+        <li>Reject with mandatory reason for student notification</li>
+        <li>Statistics: total, pending, approved, rejected counts</li>
+      </ul>
+    </div>
+
+    <!-- Announcements -->
+    <div class="web-screen-card" style="border-left:4px solid #dc2626">
+      <h3>Announcements</h3>
+      <p class="desc">Send notifications to students, teachers, parents, or specific classes. Supports 13 announcement types with priority levels, file attachments, and push notifications via Firebase.</p>
+      <div class="screenshot-wrap">
+        <div class="screenshot-fallback">
+          <div class="web-mock">
+            <div class="web-mock-header" style="background:#f97316"><span>Announcements</span></div>
+            <div class="web-mock-body">
+              <div class="web-mock-row"><span class="ri">📢</span><div class="rinfo"><div class="rlabel">Fee Payment Reminder</div><div class="rsub">All Parents | High Priority</div></div><span class="web-mock-badge" style="background:#dcfce7;color:#059669">Published</span></div>
+              <div class="web-mock-row"><span class="ri">🎉</span><div class="rinfo"><div class="rlabel">Annual Sports Day</div><div class="rsub">All | Normal Priority</div></div><span class="web-mock-badge" style="background:#dbeafe;color:#2563eb">Scheduled</span></div>
+              <div class="web-mock-row"><span class="ri">🚨</span><div class="rinfo"><div class="rlabel">School Closed Tomorrow</div><div class="rsub">All | Urgent</div></div><span class="web-mock-badge" style="background:#fef3c7;color:#d97706">Draft</span></div>
+            </div>
+          </div>
+          <p>📷 Screenshot: <code>/screenshots/admin/announcements.png</code></p>
+        </div>
+        <p class="caption">Announcements — multi-type notifications with file attachments</p>
+      </div>
+      <p class="what-label">What It Does:</p>
+      <ul>
+        <li>Types: General, Holiday, Exam, Event, Emergency, Fee Payment, Admission, and more</li>
+        <li>Priority: Low, Normal, High, Urgent</li>
+        <li>Target: All, Students, Teachers, Parents, Specific Class/Section</li>
+        <li>File attachments: PDF, DOC, XLS, images up to 10MB</li>
+        <li>Quick templates for common announcements</li>
+        <li>Push notification toggle per announcement</li>
+      </ul>
+    </div>
+
+    <!-- Gallery -->
+    <div class="web-screen-card" style="border-left:4px solid #dc2626">
+      <h3>Photo Gallery</h3>
+      <p class="desc">Manage school photo albums with publish/draft workflow. Upload multiple photos per album, set cover images, and display on the public school website.</p>
+      <div class="screenshot-wrap">
+        <div class="screenshot-fallback">
+          <div class="web-mock">
+            <div class="web-mock-header" style="background:#f5576c"><span>Gallery</span></div>
+            <div class="web-mock-body">
+              <div class="web-mock-row"><span class="ri">📸</span><div class="rinfo"><div class="rlabel">Annual Sports Day 2026</div><div class="rsub">24 photos | 15 Apr</div></div><span class="web-mock-badge" style="background:#dcfce7;color:#059669">Published</span></div>
+              <div class="web-mock-row"><span class="ri">📸</span><div class="rinfo"><div class="rlabel">Science Exhibition</div><div class="rsub">18 photos | 10 Mar</div></div><span class="web-mock-badge" style="background:#dcfce7;color:#059669">Published</span></div>
+              <div class="web-mock-row"><span class="ri">📸</span><div class="rinfo"><div class="rlabel">Cultural Program</div><div class="rsub">32 photos | 26 Jan</div></div><span class="web-mock-badge" style="background:#fef3c7;color:#d97706">Draft</span></div>
+            </div>
+          </div>
+          <p>📷 Screenshot: <code>/screenshots/admin/gallery.png</code></p>
+        </div>
+        <p class="caption">Photo Gallery — album management with publish workflow</p>
+      </div>
+      <p class="what-label">What It Does:</p>
+      <ul>
+        <li>Create albums with title, event date, and description</li>
+        <li>Upload multiple photos per album</li>
+        <li>Publish/unpublish albums to control public visibility</li>
+        <li>Cover image auto-selected from first photo</li>
+        <li>Delete individual photos from albums</li>
+        <li>Stats: total albums, published, drafts, total photos</li>
+      </ul>
+    </div>
+
+    <!-- News -->
+    <div class="web-screen-card" style="border-left:4px solid #dc2626">
+      <h3>News &amp; Articles</h3>
+      <p class="desc">Publish school news and long-form articles with categories, cover images, file attachments, and audience targeting. Pinned articles stay at the top of the public portal.</p>
+      <div class="screenshot-wrap">
+        <div class="screenshot-fallback">
+          <div class="web-mock">
+            <div class="web-mock-header" style="background:#667eea"><span>News &amp; Articles</span></div>
+            <div class="web-mock-body">
+              <div class="web-mock-row"><span class="ri">📌</span><div class="rinfo"><div class="rlabel">Annual Results 2025-26 Declared</div><div class="rsub">Academic | All | 142 views</div></div><span class="web-mock-badge" style="background:#fef3c7;color:#d97706">Pinned</span></div>
+              <div class="web-mock-row"><span class="ri">⚽</span><div class="rinfo"><div class="rlabel">District Football Champions</div><div class="rsub">Sports | All | 89 views</div></div><span class="web-mock-badge" style="background:#dcfce7;color:#059669">Published</span></div>
+              <div class="web-mock-row"><span class="ri">📝</span><div class="rinfo"><div class="rlabel">Science Exhibition Winners</div><div class="rsub">Academic | Draft</div></div><span class="web-mock-badge" style="background:#f3f4f6;color:#6b7280">Draft</span></div>
+            </div>
+          </div>
+          <p>📷 Screenshot: <code>/screenshots/admin/news.png</code></p>
+        </div>
+        <p class="caption">News &amp; Articles — publish with categories and attachments</p>
+      </div>
+      <p class="what-label">What It Does:</p>
+      <ul>
+        <li>Two content types: News and Articles</li>
+        <li>Custom categories with color coding</li>
+        <li>Target audience: All, Students, Teachers, Parents, Staff</li>
+        <li>Pin articles to keep them at the top</li>
+        <li>File attachments: PDFs, images, documents</li>
+        <li>Publish/draft workflow; view count tracking</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ════════════════════ 4. TEACHER APP ════════════════════ -->
+  <div class="section page-break" id="teacher">
+    <h2 class="section-h"><span class="num">4.</span> Teacher App (Android)</h2>
+    <div class="role-header" style="background:#eff6ff;border-left:5px solid #2563eb">
+      <h3>👩‍🏫 Teacher App (Android)</h3>
+      <p>The teacher Android app gives educators everything they need on the go — mark attendance, view timetable, post study materials, manage leave requests, and communicate with students and parents. Attendance marking is exclusively available to teachers through the Android app.</p>
+      <div>
+        <span class="badge badge-primary">Attendance Marking</span>
+        <span class="badge badge-primary">Timetable View</span>
+        <span class="badge badge-primary">Study Materials</span>
+        <span class="badge badge-primary">Leave Requests</span>
+        <span class="badge badge-primary">Offline Support</span>
+      </div>
+    </div>
+    <div class="mobile-grid">
+      <div class="screen-card">
+        <h4>Teacher Dashboard</h4>
+        <p class="desc">Quick overview of today's schedule, pending tasks, and class statistics. Offline-first with background sync every 15 minutes.</p>
+        <div class="screenshot-wrap">
+          <div class="screenshot-fallback">
+            <div class="phone-mock">
+              <div class="phone-mock-header" style="background:#2563eb"><span>Teacher Dashboard</span></div>
+              <div class="phone-mock-row"><span class="ri">📅</span><span class="rl">Today: 6 periods</span></div>
+              <div class="phone-mock-row"><span class="ri">✅</span><span class="rl">Attendance: 2 pending</span></div>
+              <div class="phone-mock-row"><span class="ri">📝</span><span class="rl">Exam: Unit Test in 3 days</span></div>
+              <div class="phone-mock-row"><span class="ri">📢</span><span class="rl">2 new announcements</span></div>
+            </div>
+            <p>📷 <code>/screenshots/teacher/dashboard.png</code></p>
+          </div>
+          <p class="caption">Teacher Dashboard</p>
+        </div>
+        <ul>
+          <li>Today's timetable at a glance</li>
+          <li>Pending attendance marking alerts</li>
+          <li>Upcoming exams and assignments</li>
+          <li>Quick access to all teacher modules</li>
+        </ul>
+      </div>
+      <div class="screen-card">
+        <h4>Attendance Marking</h4>
+        <p class="desc">Mark attendance for assigned classes directly from the Android app. Offline queue ensures attendance is never lost even without internet.</p>
+        <div class="screenshot-wrap">
+          <div class="screenshot-fallback">
+            <div class="phone-mock">
+              <div class="phone-mock-header" style="background:#059669"><span>Mark Attendance</span></div>
+              <div class="phone-mock-row"><span class="ri">✅</span><span class="rl">Rahul Sharma — Present</span></div>
+              <div class="phone-mock-row"><span class="ri">❌</span><span class="rl">Priya Patel — Absent</span></div>
+              <div class="phone-mock-row"><span class="ri">⏰</span><span class="rl">Amit Kumar — Late</span></div>
+              <div class="phone-mock-row"><span class="ri">📶</span><span class="rl">Offline queue: 1 pending</span></div>
+            </div>
+            <p>📷 <code>/screenshots/teacher/attendance.png</code></p>
+          </div>
+          <p class="caption">Attendance Marking</p>
+        </div>
+        <ul>
+          <li>Mark Present, Absent, Late, Half Day per student</li>
+          <li>Bulk mark all present or all absent</li>
+          <li>Holiday detection — marking blocked on holidays</li>
+          <li>Offline queue syncs automatically</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mobile-grid">
+      <div class="screen-card">
+        <h4>Timetable</h4>
+        <p class="desc">View the weekly timetable for assigned classes with subject, room number, and period timings.</p>
+        <div class="screenshot-wrap">
+          <div class="screenshot-fallback">
+            <div class="phone-mock">
+              <div class="phone-mock-header" style="background:#3b82f6"><span>My Timetable</span></div>
+              <div class="phone-mock-row"><span class="ri">📚</span><span class="rl">Period 1: Mathematics | Room 101</span></div>
+              <div class="phone-mock-row"><span class="ri">📚</span><span class="rl">Period 2: English | Room 101</span></div>
+              <div class="phone-mock-row"><span class="ri">☕</span><span class="rl">Short Break</span></div>
+              <div class="phone-mock-row"><span class="ri">📚</span><span class="rl">Period 3: Science | Lab 2</span></div>
+            </div>
+            <p>📷 <code>/screenshots/teacher/timetable.png</code></p>
+          </div>
+          <p class="caption">Teacher Timetable</p>
+        </div>
+        <ul>
+          <li>Weekly and daily timetable views</li>
+          <li>Subject, room number, and period timings</li>
+          <li>Break periods clearly marked</li>
+          <li>Cached for offline access</li>
+        </ul>
+      </div>
+      <div class="screen-card">
+        <h4>Classes</h4>
+        <p class="desc">Access the student list and class details for sections the teacher is assigned to.</p>
+        <div class="screenshot-wrap">
+          <div class="screenshot-fallback">
+            <div class="phone-mock">
+              <div class="phone-mock-header" style="background:#3b82f6"><span>My Classes</span></div>
+              <div class="phone-mock-row"><span class="ri">🎓</span><span class="rl">Class 10 A — 35 students</span></div>
+              <div class="phone-mock-row"><span class="ri">🎓</span><span class="rl">Class 10 B — 32 students</span></div>
+              <div class="phone-mock-row"><span class="ri">👥</span><span class="rl">View student list</span></div>
+              <div class="phone-mock-row"><span class="ri">📋</span><span class="rl">Class details</span></div>
+            </div>
+            <p>📷 <code>/screenshots/teacher/classes.png</code></p>
+          </div>
+          <p class="caption">Teacher Classes</p>
+        </div>
+        <ul>
+          <li>View student list for assigned sections</li>
+          <li>Class capacity and section details</li>
+          <li>Student contact information</li>
+          <li>Quick access to class roster</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mobile-grid">
+      <div class="screen-card">
+        <h4>Channels</h4>
+        <p class="desc">Manage subject-specific communication channels with students. Control permissions and track engagement.</p>
+        <div class="screenshot-wrap">
+          <div class="screenshot-fallback">
+            <div class="phone-mock">
+              <div class="phone-mock-header" style="background:#0ea5e9"><span>Channel Settings</span></div>
+              <div class="phone-mock-row"><span class="ri">⚙️</span><span class="rl">Students can reply: ON</span></div>
+              <div class="phone-mock-row"><span class="ri">📊</span><span class="rl">Read receipts: 28/35 students</span></div>
+              <div class="phone-mock-row"><span class="ri">🔔</span><span class="rl">Push notifications enabled</span></div>
+              <div class="phone-mock-row"><span class="ri">📝</span><span class="rl">45 messages sent</span></div>
+            </div>
+            <p>📷 <code>/screenshots/teacher/channels.png</code></p>
+          </div>
+          <p class="caption">Channels</p>
+        </div>
+        <ul>
+          <li>Post Polls with multiple options</li>
+          <li>Control student send permission per channel</li>
+          <li>Read receipts: see exactly who read each message</li>
+          <li>Push notifications to students</li>
+        </ul>
+      </div>
+      <div class="screen-card">
+        <h4>Study Materials</h4>
+        <p class="desc">Distribute study materials through subject-specific channels. Post notes, assignments, and polls with file attachments.</p>
+        <div class="screenshot-wrap">
+          <div class="screenshot-fallback">
+            <div class="phone-mock">
+              <div class="phone-mock-header" style="background:#0ea5e9"><span>Mathematics — Class 10 A</span></div>
+              <div class="phone-mock-row"><span class="ri">📄</span><span class="rl">[NOTE] Chapter 5 Summary — 28 read</span></div>
+              <div class="phone-mock-row"><span class="ri">📝</span><span class="rl">[ASSIGNMENT] Due: 20 Apr — 3 files</span></div>
+              <div class="phone-mock-row"><span class="ri">📊</span><span class="rl">Poll: Ready for exam? 24 votes</span></div>
+            </div>
+            <p>📷 <code>/screenshots/teacher/materials.png</code></p>
+          </div>
+          <p class="caption">Study Materials</p>
+        </div>
+        <ul>
+          <li>One channel per subject per section</li>
+          <li>Post Notes with optional file attachments</li>
+          <li>Post Assignments with due date and files</li>
+          <li>Offline queue — syncs when internet restores</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════ 5. STUDENT APP ════════════════════ -->
+  <div class="section page-break" id="student">
+    <h2 class="section-h"><span class="num">5.</span> Student App (Android)</h2>
+    <div class="role-header" style="background:#f0fdf4;border-left:5px solid #059669">
+      <h3>🎓 Student App (Android)</h3>
+      <p>Students get a personalised Android app to view their timetable, attendance, exam results, fee status, study materials, announcements, and leave requests — all in one place.</p>
+      <div>
+        <span class="badge badge-success">Timetable</span>
+        <span class="badge badge-success">Attendance</span>
+        <span class="badge badge-success">Exam Results</span>
+        <span class="badge badge-success">Fee Status</span>
+        <span class="badge badge-success">Study Materials</span>
+        <span class="badge badge-success">Leave Requests</span>
+      </div>
+    </div>
+    <div class="mobile-grid">
+      <div class="screen-card">
+        <h4>Student Dashboard</h4>
+        <p class="desc">Personalised home screen showing today's schedule, attendance summary, pending fees, and recent announcements.</p>
+        <div class="screenshot-wrap">
+          <div class="screenshot-fallback">
+            <div class="phone-mock">
+              <div class="phone-mock-header" style="background:#059669"><span>Student Home</span></div>
+              <div class="phone-mock-row"><span class="ri">📅</span><span class="rl">Today: 6 periods</span></div>
+              <div class="phone-mock-row"><span class="ri">📊</span><span class="rl">Attendance: 92.5%</span></div>
+              <div class="phone-mock-row"><span class="ri">💰</span><span class="rl">Pending Fee: ₹8,500</span></div>
+              <div class="phone-mock-row"><span class="ri">📢</span><span class="rl">3 new announcements</span></div>
+            </div>
+            <p>📷 <code>/screenshots/student/dashboard.png</code></p>
+          </div>
+          <p class="caption">Student Dashboard</p>
+        </div>
+        <ul>
+          <li>Today's class schedule at a glance</li>
+          <li>Attendance percentage for current month</li>
+          <li>Pending fee amount with due dates</li>
+          <li>Recent announcements and notifications</li>
+        </ul>
+      </div>
+      <div class="screen-card">
+        <h4>Attendance</h4>
+        <p class="desc">View personal attendance records with monthly calendar view. Track your presence with detailed status indicators.</p>
+        <div class="screenshot-wrap">
+          <div class="screenshot-fallback">
+            <div class="phone-mock">
+              <div class="phone-mock-header" style="background:#10b981"><span>My Attendance</span></div>
+              <div class="phone-mock-row"><span class="ri">📊</span><span class="rl">April: 92.5% present</span></div>
+              <div class="phone-mock-row"><span class="ri">✅</span><span class="rl">18 days present</span></div>
+              <div class="phone-mock-row"><span class="ri">❌</span><span class="rl">2 days absent</span></div>
+            </div>
+            <p>📷 <code>/screenshots/student/attendance.png</code></p>
+          </div>
+          <p class="caption">Student Attendance</p>
+        </div>
+        <ul>
+          <li>Monthly attendance calendar view</li>
+          <li>Present, Absent, Late, Half Day status per day</li>
+          <li>Attendance percentage with color indicators</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mobile-grid">
+      <div class="screen-card">
+        <h4>Leave</h4>
+        <p class="desc">Apply for leave and track approval status. Approved leaves automatically mark attendance as Present.</p>
+        <div class="screenshot-wrap">
+          <div class="screenshot-fallback">
+            <div class="phone-mock">
+              <div class="phone-mock-header" style="background:#f59e0b"><span>Leave Application</span></div>
+              <div class="phone-mock-row"><span class="ri">🏖️</span><span class="rl">Apply for leave</span></div>
+              <div class="phone-mock-row"><span class="ri">⏳</span><span class="rl">1 pending request</span></div>
+              <div class="phone-mock-row"><span class="ri">✅</span><span class="rl">3 approved leaves</span></div>
+            </div>
+            <p>📷 <code>/screenshots/student/leave.png</code></p>
+          </div>
+          <p class="caption">Student Leave</p>
+        </div>
+        <ul>
+          <li>Apply leave with type, dates, and reason</li>
+          <li>Track leave status: Pending, Approved, Rejected</li>
+          <li>Leave history with review comments</li>
+        </ul>
+      </div>
+      <div class="screen-card">
+        <h4>Exam Results</h4>
+        <p class="desc">View published exam results with marks, grades, and pass/fail status. Results visible after admin publishes them.</p>
+        <div class="screenshot-wrap">
+          <div class="screenshot-fallback">
+            <div class="phone-mock">
+              <div class="phone-mock-header" style="background:#6366f1"><span>Exam Results</span></div>
+              <div class="phone-mock-row"><span class="ri">📝</span><span class="rl">Math: 87/100 — A Grade</span></div>
+              <div class="phone-mock-row"><span class="ri">📝</span><span class="rl">English: 79/100 — B+ Grade</span></div>
+              <div class="phone-mock-row"><span class="ri">📝</span><span class="rl">Science: 92/100 — A+ Grade</span></div>
+              <div class="phone-mock-row"><span class="ri">🏆</span><span class="rl">Overall: 86% — Pass</span></div>
+            </div>
+            <p>📷 <code>/screenshots/student/results.png</code></p>
+          </div>
+          <p class="caption">Student Results</p>
+        </div>
+        <ul>
+          <li>Marks obtained, max marks, pass marks per subject</li>
+          <li>Grade and grade point display</li>
+          <li>Absent flag shown for missed exams</li>
+          <li>Only visible after admin publishes</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mobile-grid">
+      <div class="screen-card">
+        <h4>Channels</h4>
+        <p class="desc">Access subject-specific communication channels. Vote on polls and reply if teacher has enabled student messaging.</p>
+        <div class="screenshot-wrap">
+          <div class="screenshot-fallback">
+            <div class="phone-mock">
+              <div class="phone-mock-header" style="background:#0ea5e9"><span>My Channels</span></div>
+              <div class="phone-mock-row"><span class="ri">📚</span><span class="rl">Mathematics — Class 10 A (3 unread)</span></div>
+              <div class="phone-mock-row"><span class="ri">📚</span><span class="rl">English — Class 10 A</span></div>
+              <div class="phone-mock-row"><span class="ri">📚</span><span class="rl">Science — Class 10 A (1 unread)</span></div>
+              <div class="phone-mock-row"><span class="ri">🔔</span><span class="rl">Notifications enabled</span></div>
+            </div>
+            <p>📷 <code>/screenshots/student/channels.png</code></p>
+          </div>
+          <p class="caption">Student Channels</p>
+        </div>
+        <ul>
+          <li>Vote on teacher polls</li>
+          <li>Reply if teacher enabled student send</li>
+          <li>Unread count badge per channel</li>
+          <li>Real-time updates</li>
+        </ul>
+      </div>
+      <div class="screen-card">
+        <h4>Study Materials</h4>
+        <p class="desc">Receive study materials through subject-specific channels. Read notes, download files, and view assignments.</p>
+        <div class="screenshot-wrap">
+          <div class="screenshot-fallback">
+            <div class="phone-mock">
+              <div class="phone-mock-header" style="background:#0ea5e9"><span>Mathematics — Class 10 A</span></div>
+              <div class="phone-mock-row"><span class="ri">📄</span><span class="rl">[NOTE] Chapter 5 — tap to read</span></div>
+              <div class="phone-mock-row"><span class="ri">📝</span><span class="rl">[ASSIGNMENT] Due: 20 Apr</span></div>
+              <div class="phone-mock-row"><span class="ri">📊</span><span class="rl">Poll: Ready for exam?</span></div>
+              <div class="phone-mock-row"><span class="ri">📥</span><span class="rl">Download attachments</span></div>
+            </div>
+            <p>📷 <code>/screenshots/student/materials.png</code></p>
+          </div>
+          <p class="caption">Study Materials</p>
+        </div>
+        <ul>
+          <li>See all subject channels for enrolled class</li>
+          <li>Read notes and download attached files</li>
+          <li>View assignments with due dates</li>
+          <li>Push notification on new material</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════ 6. PARENT APP ════════════════════ -->
+  <div class="section page-break" id="parent">
+    <h2 class="section-h"><span class="num">6.</span> Parent App (Android)</h2>
+    <div class="role-header" style="background:#fffbeb;border-left:5px solid #d97706">
+      <h3>👨‍👩‍👧 Parent App (Android)</h3>
+      <p>Parents stay connected with their child's school life through the Android app — monitoring attendance, viewing results, tracking fees, reading announcements, and applying for leaves.</p>
+      <div>
+        <span class="badge badge-warning">Child Attendance</span>
+        <span class="badge badge-warning">Fee Tracking</span>
+        <span class="badge badge-warning">Exam Results</span>
+        <span class="badge badge-warning">Announcements</span>
+        <span class="badge badge-warning">Leave Application</span>
+      </div>
+    </div>
+    <div class="mobile-grid">
+      <div class="screen-card">
+        <h4>Parent Dashboard</h4>
+        <p class="desc">Overview of child's school status — attendance, pending fees, upcoming exams, and recent announcements.</p>
+        <div class="screenshot-wrap">
+          <div class="screenshot-fallback">
+            <div class="phone-mock">
+              <div class="phone-mock-header" style="background:#d97706"><span>Parent Home</span></div>
+              <div class="phone-mock-row"><span class="ri">📊</span><span class="rl">Rahul's Attendance: 92%</span></div>
+              <div class="phone-mock-row"><span class="ri">💰</span><span class="rl">Pending Fee: ₹8,500</span></div>
+              <div class="phone-mock-row"><span class="ri">📝</span><span class="rl">Exam: Unit Test in 3 days</span></div>
+              <div class="phone-mock-row"><span class="ri">📢</span><span class="rl">Fee reminder from school</span></div>
+            </div>
+            <p>📷 <code>/screenshots/parent/dashboard.png</code></p>
+          </div>
+          <p class="caption">Parent Dashboard</p>
+        </div>
+        <ul>
+          <li>Child's attendance summary for current month</li>
+          <li>Pending fee amount with overdue alerts</li>
+          <li>Upcoming exam schedule</li>
+          <li>Recent school announcements</li>
+        </ul>
+      </div>
+      <div class="screen-card">
+        <h4>Child Attendance Monitoring</h4>
+        <p class="desc">Parents can view their child's daily attendance records and receive alerts for absences.</p>
+        <div class="screenshot-wrap">
+          <div class="screenshot-fallback">
+            <div class="phone-mock">
+              <div class="phone-mock-header" style="background:#f59e0b"><span>Rahul's Attendance</span></div>
+              <div class="phone-mock-row"><span class="ri">📊</span><span class="rl">April: 92.5% present</span></div>
+              <div class="phone-mock-row"><span class="ri">✅</span><span class="rl">18 days present</span></div>
+              <div class="phone-mock-row"><span class="ri">❌</span><span class="rl">2 days absent</span></div>
+              <div class="phone-mock-row"><span class="ri">🏖️</span><span class="rl">Apply leave for child</span></div>
+            </div>
+            <p>📷 <code>/screenshots/parent/attendance.png</code></p>
+          </div>
+          <p class="caption">Parent Attendance View</p>
+        </div>
+        <ul>
+          <li>Daily attendance status for child</li>
+          <li>Monthly attendance percentage</li>
+          <li>Absence alerts via push notification</li>
+          <li>Leave application on behalf of child</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mobile-grid">
+      <div class="screen-card">
+        <h4>Fee Tracking &amp; Receipts</h4>
+        <p class="desc">Parents can view all fee dues, payment history, and download receipts for completed payments.</p>
+        <div class="screenshot-wrap">
+          <div class="screenshot-fallback">
+            <div class="phone-mock">
+              <div class="phone-mock-header" style="background:#dc2626"><span>Fee Status</span></div>
+              <div class="phone-mock-row"><span class="ri">⚠️</span><span class="rl">Tuition Fee: ₹8,500 Overdue</span></div>
+              <div class="phone-mock-row"><span class="ri">💰</span><span class="rl">Exam Fee: ₹1,200 Due 30 Apr</span></div>
+              <div class="phone-mock-row"><span class="ri">✅</span><span class="rl">Admission Fee: Paid ✓</span></div>
+              <div class="phone-mock-row"><span class="ri">🧾</span><span class="rl">Download receipt</span></div>
+            </div>
+            <p>📷 <code>/screenshots/parent/fees.png</code></p>
+          </div>
+          <p class="caption">Parent Fee View</p>
+        </div>
+        <ul>
+          <li>View all fee types with due dates</li>
+          <li>Overdue fees highlighted with alerts</li>
+          <li>Payment history with receipt numbers</li>
+          <li>Download payment receipts</li>
+        </ul>
+      </div>
+      <div class="screen-card">
+        <h4>Announcements &amp; Notifications</h4>
+        <p class="desc">Parents receive all school announcements targeted to parents or all audiences.</p>
+        <div class="screenshot-wrap">
+          <div class="screenshot-fallback">
+            <div class="phone-mock">
+              <div class="phone-mock-header" style="background:#7c3aed"><span>Announcements</span></div>
+              <div class="phone-mock-row"><span class="ri">💰</span><span class="rl">Fee Payment Reminder — High</span></div>
+              <div class="phone-mock-row"><span class="ri">🏖️</span><span class="rl">Summer Vacation Notice</span></div>
+              <div class="phone-mock-row"><span class="ri">📝</span><span class="rl">Exam Schedule Released</span></div>
+              <div class="phone-mock-row"><span class="ri">🎉</span><span class="rl">Sports Day on 15 Apr</span></div>
+            </div>
+            <p>📷 <code>/screenshots/parent/announcements.png</code></p>
+          </div>
+          <p class="caption">Parent Announcements</p>
+        </div>
+        <ul>
+          <li>All school announcements in one feed</li>
+          <li>Push notifications for urgent messages</li>
+          <li>Fee payment reminders</li>
+          <li>File attachments viewable in-app</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════ 7. APPLICANT PORTAL ════════════════════ -->
+  <div class="section page-break" id="applicant">
+    <h2 class="section-h"><span class="num">7.</span> Applicant Portal (Web)</h2>
+    <div class="role-header" style="background:#ecfeff;border-left:5px solid #0891b2">
+      <h3>📝 Applicant Portal (Web)</h3>
+      <p>Prospective students can apply online, track their application status, upload documents, and complete enrollment — all through a dedicated web portal without needing an admin account.</p>
+      <div>
+        <span class="badge badge-cyan">Online Application</span>
+        <span class="badge badge-cyan">Document Upload</span>
+        <span class="badge badge-cyan">Status Tracking</span>
+        <span class="badge badge-cyan">Self Registration</span>
+      </div>
+    </div>
+
+    <div class="web-screen-card" style="border-left:4px solid #0891b2">
+      <h3>Document Upload</h3>
+      <p class="desc">Applicants upload required documents directly through the portal. Admins can view and verify documents before approving.</p>
+      <div class="screenshot-wrap">
+        <div class="screenshot-fallback">
+          <div class="web-mock">
+            <div class="web-mock-header" style="background:#0891b2"><span>My Documents</span></div>
+            <div class="web-mock-body">
+              <div class="web-mock-row"><span class="ri">✅</span><div class="rinfo"><div class="rlabel">Birth Certificate</div><div class="rsub">Uploaded — PDF</div></div><span class="web-mock-badge" style="background:#dcfce7;color:#059669">Verified</span></div>
+              <div class="web-mock-row"><span class="ri">✅</span><div class="rinfo"><div class="rlabel">Previous Marksheet</div><div class="rsub">Uploaded — PDF</div></div><span class="web-mock-badge" style="background:#dcfce7;color:#059669">Verified</span></div>
+              <div class="web-mock-row"><span class="ri">⏳</span><div class="rinfo"><div class="rlabel">Passport Photo</div><div class="rsub">Uploaded — JPG</div></div><span class="web-mock-badge" style="background:#fef3c7;color:#d97706">Pending</span></div>
+            </div>
+          </div>
+          <p>📷 Screenshot: <code>/screenshots/applicant/documents.png</code></p>
+        </div>
+        <p class="caption">Document Upload — required documents for admission</p>
+      </div>
+      <p class="what-label">What It Does:</p>
+      <ul>
+        <li>Upload birth certificate, marksheets, photos</li>
+        <li>Supports PDF and image formats</li>
+        <li>View uploaded documents in-portal</li>
+        <li>Admin can preview all documents</li>
+        <li>Document status tracking</li>
+        <li>Re-upload if document is rejected</li>
+      </ul>
+    </div>
+
+    <div class="web-screen-card" style="border-left:4px solid #0891b2">
+      <h3>Applicant Dashboard</h3>
+      <p class="desc">After registration, applicants get a personal dashboard to manage their application, view notifications, and complete the admission process.</p>
+      <div class="screenshot-wrap">
+        <div class="screenshot-fallback">
+          <div class="web-mock">
+            <div class="web-mock-header" style="background:#0891b2"><span>Applicant Portal</span></div>
+            <div class="web-mock-body">
+              <div class="web-mock-row"><span class="ri">📋</span><div class="rinfo"><div class="rlabel">Application Summary</div><div class="rsub">APP-2026-001 | Class 6</div></div></div>
+              <div class="web-mock-row"><span class="ri">🔔</span><div class="rinfo"><div class="rlabel">Notification: Documents verified</div><div class="rsub">2 hours ago</div></div></div>
+              <div class="web-mock-row"><span class="ri">📄</span><div class="rinfo"><div class="rlabel">Application Preview</div><div class="rsub">View full application as PDF</div></div></div>
+              <div class="web-mock-row"><span class="ri">🎓</span><div class="rinfo"><div class="rlabel">Admission Status: Approved</div><div class="rsub">Awaiting enrollment</div></div></div>
+            </div>
+          </div>
+          <p>📷 Screenshot: <code>/screenshots/applicant/dashboard.png</code></p>
+        </div>
+        <p class="caption">Applicant Dashboard — personal application management</p>
+      </div>
+      <p class="what-label">What It Does:</p>
+      <ul>
+        <li>Application summary with current status</li>
+        <li>Notifications from school admin</li>
+        <li>Document checklist with upload status</li>
+        <li>Application preview with all submitted details</li>
+        <li>Admission confirmation after enrollment</li>
+        <li>Login with email and password</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ════════════════════ 8. PUBLIC WEBSITE ════════════════════ -->
+  <div class="section page-break" id="public">
+    <h2 class="section-h"><span class="num">8.</span> Public School Website</h2>
+    <div class="role-header" style="background:#f5f3ff;border-left:5px solid #7c3aed">
+      <h3>🌐 Public School Website</h3>
+      <p>Every school gets a built-in public website — no separate deployment needed. The school portal showcases the school's identity, news, gallery, events calendar, facilities, achievements, and online admission form.</p>
+      <div>
+        <span class="badge badge-primary">School Portal</span>
+        <span class="badge badge-primary">News &amp; Articles</span>
+        <span class="badge badge-primary">Photo Gallery</span>
+        <span class="badge badge-primary">Events Calendar</span>
+        <span class="badge badge-primary">Online Admission</span>
+        <span class="badge badge-primary">Student Showcase</span>
+      </div>
+    </div>
+
+    <div class="web-screen-card" style="border-left:4px solid #7c3aed">
+      <h3>School Home Page</h3>
+      <p class="desc">The public landing page with school identity, auto-advancing photo slideshow, upcoming events, latest news, and quick links to admissions.</p>
+      <div class="screenshot-wrap">
+        <div class="screenshot-fallback">
+          <div class="web-mock">
+            <div class="web-mock-header" style="background:#7c3aed"><span>School Portal</span></div>
+            <div class="web-mock-body">
+              <div class="web-mock-row"><span class="ri">🏫</span><div class="rinfo"><div class="rlabel">Welcome to Our School</div><div class="rsub">Est. 1985 | CBSE Affiliated</div></div></div>
+              <div class="web-mock-row"><span class="ri">📸</span><div class="rinfo"><div class="rlabel">Photo Slideshow</div><div class="rsub">Annual Sports Day 2026</div></div></div>
+              <div class="web-mock-row"><span class="ri">📅</span><div class="rinfo"><div class="rlabel">Upcoming: Sports Day — 15 Apr</div><div class="rsub">All Day Event</div></div></div>
+              <div class="web-mock-row"><span class="ri">📰</span><div class="rinfo"><div class="rlabel">Latest: Science Exhibition Results</div><div class="rsub">2 days ago</div></div></div>
+            </div>
+          </div>
+          <p>📷 Screenshot: <code>/screenshots/admin/school-portal-home.png</code></p>
+        </div>
+        <p class="caption">School Home Page — public landing with slideshow</p>
+      </div>
+      <p class="what-label">What It Does:</p>
+      <ul>
+        <li>School logo, name, tagline, and contact info</li>
+        <li>Auto-advancing hero slideshow from gallery albums</li>
+        <li>Upcoming events widget (next 5 events)</li>
+        <li>Latest news and announcements</li>
+        <li>Quick admission enquiry link</li>
+        <li>Responsive design for mobile and desktop</li>
+      </ul>
+    </div>
+
+    <div class="web-screen-card" style="border-left:4px solid #7c3aed">
+      <h3>Photo Gallery (Public)</h3>
+      <p class="desc">Public gallery with album selector strip and full-screen photo viewer. Only published albums are visible.</p>
+      <div class="screenshot-wrap">
+        <div class="screenshot-fallback">
+          <div class="web-mock">
+            <div class="web-mock-header" style="background:#7c3aed"><span>Photo Gallery</span></div>
+            <div class="web-mock-body">
+              <div class="web-mock-row"><span class="ri">📸</span><div class="rinfo"><div class="rlabel">Annual Sports Day 2026</div><div class="rsub">24 photos | 15 Apr 2026</div></div></div>
+              <div class="web-mock-row"><span class="ri">📸</span><div class="rinfo"><div class="rlabel">Science Exhibition</div><div class="rsub">18 photos | 10 Mar 2026</div></div></div>
+              <div class="web-mock-row"><span class="ri">📸</span><div class="rinfo"><div class="rlabel">Republic Day Celebration</div><div class="rsub">32 photos | 26 Jan 2026</div></div></div>
+            </div>
+          </div>
+          <p>📷 Screenshot: <code>/screenshots/admin/school-portal-gallery.png</code></p>
+        </div>
+        <p class="caption">Public Gallery — albums with full-screen viewer</p>
+      </div>
+      <p class="what-label">What It Does:</p>
+      <ul>
+        <li>Album selector strip with thumbnails</li>
+        <li>Full-screen photo viewer with navigation</li>
+        <li>Event date and photo count per album</li>
+        <li>Only published albums shown publicly</li>
+        <li>Responsive grid layout</li>
+        <li>Lazy loading for performance</li>
+      </ul>
+    </div>
+
+    <div class="web-screen-card" style="border-left:4px solid #7c3aed">
+      <h3>Online Admission Form (Public)</h3>
+      <p class="desc">Prospective students can apply directly from the school website. The form collects all required information and creates an applicant account.</p>
+      <div class="screenshot-wrap">
+        <div class="screenshot-fallback">
+          <div class="web-mock">
+            <div class="web-mock-header" style="background:#7c3aed"><span>Apply for Admission</span></div>
+            <div class="web-mock-body">
+              <div class="web-mock-row"><span class="ri">📝</span><div class="rinfo"><div class="rlabel">Student Name &amp; Personal Details</div><div class="rsub">Required fields</div></div></div>
+              <div class="web-mock-row"><span class="ri">👨‍👩‍👧</span><div class="rinfo"><div class="rlabel">Parent / Guardian Information</div><div class="rsub">Contact details</div></div></div>
+              <div class="web-mock-row"><span class="ri">🏫</span><div class="rinfo"><div class="rlabel">Class Applied For: Class 6</div><div class="rsub">Academic Year 2026-27</div></div></div>
+              <div class="web-mock-row"><span class="ri">✅</span><div class="rinfo"><div class="rlabel">Submit Application</div><div class="rsub">Get application number instantly</div></div></div>
+            </div>
+          </div>
+          <p>📷 Screenshot: <code>/screenshots/admin/school-portal-admission.png</code></p>
+        </div>
+        <p class="caption">Public Admission Form — apply directly from school website</p>
+      </div>
+      <p class="what-label">What It Does:</p>
+      <ul>
+        <li>Accessible from school website without login</li>
+        <li>Full admission form with all required fields</li>
+        <li>Creates applicant account on submission</li>
+        <li>Application number sent for tracking</li>
+        <li>Redirects to applicant portal after submission</li>
+        <li>Academic year and class selection</li>
+      </ul>
+    </div>
+
+    <div class="web-screen-card" style="border-left:4px solid #7c3aed">
+      <h3>School Fees Information</h3>
+      <p class="desc">Public fee structure page showing fee types and amounts for each class. Helps parents understand costs before applying.</p>
+      <div class="screenshot-wrap">
+        <div class="screenshot-fallback">
+          <div class="web-mock">
+            <div class="web-mock-header" style="background:#7c3aed"><span>Fee Structure</span></div>
+            <div class="web-mock-body">
+              <div class="web-mock-row"><span class="ri">💰</span><div class="rinfo"><div class="rlabel">Class 6 — New Student</div><div class="rsub">Tuition: ₹8,500/month</div></div></div>
+              <div class="web-mock-row"><span class="ri">💰</span><div class="rinfo"><div class="rlabel">Admission Fee</div><div class="rsub">One-time: ₹2,000</div></div></div>
+              <div class="web-mock-row"><span class="ri">💰</span><div class="rinfo"><div class="rlabel">Exam Fee</div><div class="rsub">Per exam: ₹1,200</div></div></div>
+              <div class="web-mock-row"><span class="ri">💰</span><div class="rinfo"><div class="rlabel">Annual Charges</div><div class="rsub">Yearly: ₹5,000</div></div></div>
+            </div>
+          </div>
+          <p>📷 Screenshot: <code>/screenshots/admin/school-portal-fees.png</code></p>
+        </div>
+        <p class="caption">Public Fee Structure — transparent fee information</p>
+      </div>
+      <p class="what-label">What It Does:</p>
+      <ul>
+        <li>Fee structure per class and student type</li>
+        <li>Tuition, admission, exam, and other fee types</li>
+        <li>New vs existing student fee differentiation</li>
+        <li>Stream-wise fees for Class 11-12</li>
+        <li>Academic year selection</li>
+        <li>No login required to view</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── 9. Offline-First Architecture ── -->
+  <div class="section page-break" id="offline">
+    <h2 class="section-h"><span class="num">9.</span> Offline-First Architecture</h2>
+    <p style="margin:0 0 12px;font-size:0.88em;line-height:1.5">
+      The Android app is built offline-first — every critical action is queued locally and synced
+      when connectivity is restored. WorkManager runs background sync every 15 minutes even when
+      the app is closed.
+    </p>
+    <div class="offline-grid">
+      <div class="offline-card" style="background:#dbeafe;border-top:4px solid #2563eb">
+        <div class="icon">📶</div>
+        <h4 style="color:#2563eb">4 Offline Queues</h4>
+        <ul>
+          <li>Attendance Queue — marks saved locally, synced on reconnect</li>
+          <li>Marks Queue — exam marks entry works offline</li>
+          <li>Leave Queue — leave applications queued offline</li>
+          <li>Materials Queue — study material posts queued</li>
+          <li>Each queue has retry logic with exponential backoff</li>
+          <li>Nothing is ever lost — queue persists across app restarts</li>
+        </ul>
+      </div>
+      <div class="offline-card" style="background:#dcfce7;border-top:4px solid #059669">
+        <div class="icon">⚡</div>
+        <h4 style="color:#059669">8 Pre-Cache Services</h4>
+        <ul>
+          <li>Students list cached on login</li>
+          <li>Timetable cached per section</li>
+          <li>Announcements cached for offline reading</li>
+          <li>Exam schedules pre-fetched</li>
+          <li>Fee structure cached per class</li>
+          <li>Events calendar cached for offline view</li>
+          <li>Study materials list cached</li>
+          <li>Teacher assignments cached</li>
+        </ul>
+      </div>
+    </div>
+    <div class="info-box">
+      <h4 style="color:#295bb3">WorkManager Background Sync</h4>
+      <p style="margin:0;font-size:0.82em;line-height:1.5">
+        Android WorkManager runs a background sync job every 15 minutes — even when the app is closed.
+        This ensures attendance, marks, and other queued data are uploaded automatically without the user
+        needing to open the app. The sync respects battery optimization and network constraints.
+      </p>
+    </div>
+  </div>
+
+  <!-- ── 10. Technology Stack ── -->
+  <div class="section page-break" id="tech">
+    <h2 class="section-h"><span class="num">10.</span> Technology Stack</h2>
+    <div class="tech-grid">
+      <div class="tech-card" style="background:#dbeafe;border-top:4px solid #2563eb">
+        <div class="icon">🤖</div>
+        <h4 style="color:#2563eb">Android App</h4>
+        <ul><li>Kotlin</li><li>Jetpack Compose</li><li>Room Database</li><li>WorkManager</li><li>Retrofit</li><li>Firebase FCM</li><li>Neumorphic UI</li></ul>
+      </div>
+      <div class="tech-card" style="background:#dcfce7;border-top:4px solid #059669">
+        <div class="icon">⚛️</div>
+        <h4 style="color:#059669">Web Admin</h4>
+        <ul><li>React 18</li><li>Ant Design</li><li>React Router</li><li>Axios</li><li>Day.js</li><li>jsPDF</li><li>XLSX export</li></ul>
+      </div>
+      <div class="tech-card" style="background:#fee2e2;border-top:4px solid #dc2626">
+        <div class="icon">🖥️</div>
+        <h4 style="color:#dc2626">Backend API</h4>
+        <ul><li>Node.js</li><li>Express.js</li><li>MySQL</li><li>JWT Auth</li><li>Multer (uploads)</li><li>IST timezone</li><li>REST API</li></ul>
+      </div>
+      <div class="tech-card" style="background:#f3e8ff;border-top:4px solid #7c3aed">
+        <div class="icon">🌐</div>
+        <h4 style="color:#7c3aed">Public Website</h4>
+        <ul><li>React</li><li>CSS Modules</li><li>Ant Design Image</li><li>Responsive design</li><li>Lazy loading</li><li>SEO-friendly</li></ul>
+      </div>
+      <div class="tech-card" style="background:#fef3c7;border-top:4px solid #d97706">
+        <div class="icon">🔔</div>
+        <h4 style="color:#d97706">Notifications</h4>
+        <ul><li>Firebase FCM</li><li>Push to Android</li><li>Topic-based targeting</li><li>Per-announcement toggle</li><li>Background delivery</li></ul>
+      </div>
+      <div class="tech-card" style="background:#ecfeff;border-top:4px solid #0891b2">
+        <div class="icon">🗄️</div>
+        <h4 style="color:#0891b2">Infrastructure</h4>
+        <ul><li>MySQL database</li><li>Nginx reverse proxy</li><li>PM2 process manager</li><li>Windows Server support</li><li>Multi-school deployment</li></ul>
+      </div>
+    </div>
+
+    <div class="footer-cta">
+      <h3>Ready to Transform Your School?</h3>
+      <p>Get SchoolPulse deployed for your school in 24 hours. Full setup, training, and support included.</p>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <span class="icon">🌐</span>
+          <h5>Website</h5>
+          <span class="val" style="color:#60a5fa">www.schoolpulse.in</span>
+        </div>
+        <div class="contact-item">
+          <span class="icon">📞</span>
+          <h5>Phone</h5>
+          <span class="val" style="color:#34d399">+91 9706290998</span>
+          <p class="sub">Mon-Sat, 9AM-6PM</p>
+        </div>
+        <div class="contact-item">
+          <span class="icon">✉️</span>
+          <h5>Email</h5>
+          <span class="val" style="color:#fbbf24">support@schoolpulse.in</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end body -->
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  // Load real screenshots — replace mockup with actual image if file exists
+  document.querySelectorAll('.screenshot-fallback').forEach(fallback => {
+    const codeEl = fallback.querySelector('code');
+    if (!codeEl) return;
+
+    const path = codeEl.textContent.trim(); // e.g. /screenshots/admin/dashboard.png
+    const img = new Image();
+
+    img.onload = () => {
+      // Image exists — replace the entire fallback with the real image
+      const wrap = document.createElement('div');
+      wrap.className = 'img-wrap';
+      img.style.width = '100%';
+      img.style.height = 'auto';
+      img.style.display = 'block';
+      img.alt = codeEl.textContent.trim();
+      wrap.appendChild(img);
+      fallback.replaceWith(wrap);
+    };
+
+    img.onerror = () => {
+      // Image not found — keep the mockup as-is
+    };
+
+    img.src = path;
+  });
+
+  // Smooth scroll for TOC links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+});
+</script>
+</body>
+</html>
