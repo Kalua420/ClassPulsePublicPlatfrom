@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassPulse - Complete Attendance Management System for Colleges & Universities</title>
+    <meta name="description" content="Transform attendance management with ClassPulse. Mark attendance in 2 minutes, process leaves digitally, generate instant reports. Free trial available.">
+    <meta name="keywords" content="attendance management system, college attendance software, university attendance app, digital attendance, leave management system">
+    <link rel="canonical" href="https://classpulse.co.in">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="ClassPulse - Complete Attendance Management System">
+    <meta property="og:description" content="Mark attendance in 2 minutes. Generate reports in seconds. Go completely paperless.">
+    <meta property="og:url" content="https://classpulse.co.in">
+    <meta property="og:type" content="website">
+</head>
+<body>
+    <!-- 3D Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon"><i class="fas fa-graduation-cap"></i></span>
+                <span class="logo-text">ClassPulse</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="product-classpulse.html">ClassPulse</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#demo" class="btn btn-primary nav-cta">Request Demo</a>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge animate-fade-in">
+                <span class="pulse"></span>
+                #1 Attendance Management System
+            </div>
+            <h1 class="hero-title animate-slide-up">
+                Transform <span class="gradient-text">Attendance</span><br>
+                Management for Your Institution
+            </h1>
+            <p class="hero-description animate-slide-up delay-1">
+                Mark attendance in 2 minutes. Generate reports in seconds. Go completely paperless. 
+                The complete solution for colleges and universities.
+            </p>
+            <div class="hero-cta animate-slide-up delay-2">
+                <a href="#demo" class="btn btn-primary btn-lg">
+                    <span>Start Free Trial</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="#demo" class="btn btn-outline btn-lg">
+                    <span>Schedule Demo</span>
+                    <i class="fas fa-play"></i>
+                </a>
+            </div>
+            <div class="hero-stats animate-fade-in delay-3">
+                <div class="stat-item">
+                    <span class="stat-number">2</span>min
+                    <span class="stat-label">Attendance Time</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="80">0</span>%
+                    <span class="stat-label">Less Admin Work</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Access to Records</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">Zero</span>
+                    <span class="stat-label">Paper Required</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-card card-1">
+                <i class="fas fa-mobile-alt"></i>
+            </div>
+            <div class="floating-card card-2">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="floating-card card-3">
+                <i class="fas fa-user-check"></i>
+            </div>
+            <div class="floating-card card-4">
+                <i class="fas fa-bell"></i>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll Down</span>
+            <div class="mouse"></div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="problems" class="problems">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">The Challenge</span>
+                <h2 class="section-title">Is Your Institution Still <span class="gradient-text">Struggling</span> With...</h2>
+            </div>
+            <div class="problems-grid">
+                <div class="problem-card">
+                    <div class="problem-icon"><i class="fas fa-clock"></i></div>
+                    <h3>Wasted Class Time</h3>
+                    <p>Teachers spend 5-10 minutes every class just calling out names. That's hours lost every week.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon"><i class="fas fa-file-alt"></i></div>
+                    <h3>Paper Chaos</h3>
+                    <p>Leave applications pile up, get lost, and take days to process. Students never know their status.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon"><i class="fas fa-calendar-times"></i></div>
+                    <h3>Month-End Nightmares</h3>
+                    <p>Staff spend days manually calculating attendance percentages and generating reports.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon"><i class="fas fa-eye-slash"></i></div>
+                    <h3>No Visibility</h3>
+                    <p>Students discover attendance shortfalls only at semester end - when it's too late to fix.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon"><i class="fas fa-user-secret"></i></div>
+                    <h3>Proxy Problems</h3>
+                    <p>No way to verify if the right student is actually present in class.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                    <h3>Compliance Headaches</h3>
+                    <p>Incomplete records make accreditation audits stressful and time-consuming.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">ClassPulse Features</span>
+                <h2 class="section-title">Everything You Need to <span class="gradient-text">Manage Attendance</span></h2>
+                <p class="section-description">Mobile app for teachers & students + Web dashboard for administrators = Complete digital transformation</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" data-tilt>
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>2-Minute Attendance</h3>
+                    <p>Mark entire class attendance in just 2 minutes with student photos visible for verification.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Student photo verification</li>
+                        <li><i class="fas fa-check"></i> Batch marking support</li>
+                        <li><i class="fas fa-check"></i> Edit within time window</li>
+                    </ul>
+                </div>
+                <div class="feature-card featured" data-tilt>
+                    <div class="featured-badge">Most Popular</div>
+                    <div class="feature-icon">
+                        <i class="fas fa-file-signature"></i>
+                    </div>
+                    <h3>Digital Leave Management</h3>
+                    <p>Complete paperless leave workflow with document attachment and real-time tracking.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Online applications</li>
+                        <li><i class="fas fa-check"></i> Document upload</li>
+                        <li><i class="fas fa-check"></i> Multi-level approval</li>
+                    </ul>
+                </div>
+                <div class="feature-card" data-tilt>
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Instant Reports</h3>
+                    <p>Generate attendance reports in seconds, not days. Export to PDF or Excel anytime.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> PDF & Excel export</li>
+                        <li><i class="fas fa-check"></i> Custom date ranges</li>
+                        <li><i class="fas fa-check"></i> Department comparison</li>
+                    </ul>
+                </div>
+                <div class="feature-card" data-tilt>
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Geofencing</h3>
+                    <p>Ensure authentic attendance with location-based verification for teachers.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Location verification</li>
+                        <li><i class="fas fa-check"></i> Violation logging</li>
+                        <li><i class="fas fa-check"></i> Configurable radius</li>
+                    </ul>
+                </div>
+                <div class="feature-card" data-tilt>
+                    <div class="feature-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Smart Notifications</h3>
+                    <p>Multi-channel alerts for low attendance, leave updates, and announcements.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Push notifications</li>
+                        <li><i class="fas fa-check"></i> Email alerts</li>
+                        <li><i class="fas fa-check"></i> SMS support</li>
+                    </ul>
+                </div>
+                <div class="feature-card" data-tilt>
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Enterprise Security</h3>
+                    <p>Role-based access, encryption, audit logs, and compliance-ready architecture.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Role-based access</li>
+                        <li><i class="fas fa-check"></i> Data encryption</li>
+                        <li><i class="fas fa-check"></i> Complete audit trail</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Roles Section -->
+    <section class="user-roles">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">For Everyone</span>
+                <h2 class="section-title">Designed for <span class="gradient-text">Every Role</span></h2>
+                <p class="section-description">Comprehensive features tailored for each user in your institution</p>
+            </div>
+            
+            <!-- Super Admin -->
+            <div class="role-detail-card" id="role-super-admin">
+                <div class="role-detail-header">
+                    <div class="role-icon super-admin"><i class="fas fa-crown"></i></div>
+                    <div class="role-info">
+                        <h3>Super Admin</h3>
+                        <span class="role-subtitle">Principal / Director Level - Complete Institutional Control</span>
+                    </div>
+                    <button class="btn-view-screenshots" data-role="super_admin">
+                        <i class="fas fa-images"></i> View Screenshots
+                    </button>
+                </div>
+                <div class="role-features-grid">
+                    <div class="role-feature">
+                        <i class="fas fa-building"></i>
+                        <div>
+                            <h4>Institution Setup</h4>
+                            <p>Create departments, courses, semesters, subjects, and configure attendance rules</p>
+                        </div>
+                    </div>
+                    <div class="role-feature">
+                        <i class="fas fa-users-cog"></i>
+                        <div>
+                            <h4>User Management</h4>
+                            <p>Manage all teachers, students, and department admins across the institution</p>
+                        </div>
+                    </div>
+                    <div class="role-feature">
+                        <i class="fas fa-file-import"></i>
+                        <div>
+                            <h4>Bulk Operations</h4>
+                            <p>Import/export students and teachers via CSV for easy data migration</p>
+                        </div>
+                    </div>
+                    <div class="role-feature">
+                        <i class="fas fa-chart-pie"></i>
+                        <div>
+                            <h4>Analytics & Reports</h4>
+                            <p>Institution-wide attendance reports, department comparisons, and trend analysis</p>
+                        </div>
+                    </div>
+                    <div class="role-feature">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <div>
+                            <h4>Geofencing Control</h4>
+                            <p>Configure location-based attendance verification settings</p>
+                        </div>
+                    </div>
+                    <div class="role-feature">
+                        <i class="fas fa-cog"></i>
+                        <div>
+                            <h4>System Configuration</h4>
+                            <p>Security settings, session timeouts, audit logs, and subscription management</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Screenshots Gallery -->
+                <div class="role-screenshots" id="screenshots-super_admin">
+                    <div class="screenshots-header">
+                        <h4><i class="fas fa-desktop"></i> Super Admin Dashboard Screenshots</h4>
+                        <button class="btn-close-screenshots"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div class="screenshots-gallery">
+                        <!-- Screenshots loaded dynamically from API -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Department Admin -->
+            <div class="role-detail-card" id="role-dept-admin">
+                <div class="role-detail-header">
+                    <div class="role-icon dept-admin"><i class="fas fa-user-tie"></i></div>
+                    <div class="role-info">
+                        <h3>Department Admin</h3>
+                        <span class="role-subtitle">HOD Level - Department-Specific Management</span>
+                    </div>
+                    <button class="btn-view-screenshots" data-role="department_admin">
+                        <i class="fas fa-images"></i> View Screenshots
+                    </button>
+                </div>
+                <div class="role-features-grid">
+                    <div class="role-feature">
+                        <i class="fas fa-user-plus"></i>
+                        <div>
+                            <h4>User Management</h4>
+                            <p>Add and manage teachers and students within your department</p>
+                        </div>
+                    </div>
+                    <div class="role-feature">
+                        <i class="fas fa-book"></i>
+                        <div>
+                            <h4>Academic Management</h4>
+                            <p>Manage courses, semesters, subjects, and syllabus for your department</p>
+                        </div>
+                    </div>
+                    <div class="role-feature">
+                        <i class="fas fa-tasks"></i>
+                        <div>
+                            <h4>Subject Assignment</h4>
+                            <p>Assign subjects to teachers with flexible scheduling</p>
+                        </div>
+                    </div>
+                    <div class="role-feature">
+                        <i class="fas fa-clipboard-check"></i>
+                        <div>
+                            <h4>Leave Approvals</h4>
+                            <p>Review and approve/reject student leave requests with comments</p>
+                        </div>
+                    </div>
+                    <div class="role-feature">
+                        <i class="fas fa-file-export"></i>
+                        <div>
+                            <h4>Department Reports</h4>
+                            <p>Generate department-specific attendance and performance reports</p>
+                        </div>
+                    </div>
+                    <div class="role-feature">
+                        <i class="fas fa-graduation-cap"></i>
+                        <div>
+                            <h4>Student Promotion</h4>
+                            <p>Promote students to next semester or mark as graduated</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Screenshots Gallery -->
+                <div class="role-screenshots" id="screenshots-department_admin">
+                    <div class="screenshots-header">
+                        <h4><i class="fas fa-desktop"></i> Department Admin Screenshots</h4>
+                        <button class="btn-close-screenshots"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div class="screenshots-gallery">
+                        <!-- Screenshots loaded dynamically from API -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Teacher -->
+            <div class="role-detail-card" id="role-teacher">
+                <div class="role-detail-header">
+                    <div class="role-icon teacher"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <div class="role-info">
+                        <h3>Teacher</h3>
+                        <span class="role-subtitle">Faculty - Mobile App for Daily Operations</span>
+                    </div>
+                    <button class="btn-view-screenshots" data-role="teacher">
+                        <i class="fas fa-images"></i> View Screenshots
+                    </button>
+                </div>
+                <div class="role-features-grid">
+                    <div class="role-feature">
+                        <i class="fas fa-bolt"></i>
+                        <div>
+                            <h4>Quick Attendance</h4>
+                            <p>Mark attendance in 2-3 minutes with student photos visible for verification</p>
+                        </div>
+                    </div>
+                    <div class="role-feature">
+                        <i class="fas fa-calendar-plus"></i>
+                        <div>
+                            <h4>Session Management</h4>
+                            <p>Create attendance sessions with date, time, subject, and description</p>
+                        </div>
+                    </div>
+                    <div class="role-feature">
+                        <i class="fas fa-edit"></i>
+                        <div>
+                            <h4>Edit Attendance</h4>
+                            <p>Edit attendance records within configurable time window</p>
+                        </div>
+                    </div>
+                    <div class="role-feature">
+                        <i class="fas fa-file-signature"></i>
+                        <div>
+                            <h4>Leave Management</h4>
+                            <p>Receive notifications, view documents, approve/reject with comments</p>
+                        </div>
+                    </div>
+                    <div class="role-feature">
+                        <i class="fas fa-upload"></i>
+                        <div>
+                            <h4>Syllabus Management</h4>
+                            <p>Upload syllabus and track topics covered per session</p>
+                        </div>
+                    </div>
+                    <div class="role-feature">
+                        <i class="fas fa-bullhorn"></i>
+                        <div>
+                            <h4>Class Notifications</h4>
+                            <p>Notify students about class cancellation, postponement, or general notices</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Screenshots Gallery -->
+                <div class="role-screenshots" id="screenshots-teacher">
+                    <div class="screenshots-header">
+                        <h4><i class="fas fa-mobile-alt"></i> Teacher App Screenshots</h4>
+                        <button class="btn-close-screenshots"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div class="screenshots-gallery mobile-screenshots">
+                        <!-- Screenshots loaded dynamically from API -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student -->
+            <div class="role-detail-card" id="role-student">
+                <div class="role-detail-header">
+                    <div class="role-icon student"><i class="fas fa-user-graduate"></i></div>
+                    <div class="role-info">
+                        <h3>Student</h3>
+                        <span class="role-subtitle">Self-Service - Mobile App Access</span>
+                    </div>
+                    <button class="btn-view-screenshots" data-role="student">
+                        <i class="fas fa-images"></i> View Screenshots
+                    </button>
+                </div>
+                <div class="role-features-grid">
+                    <div class="role-feature">
+                        <i class="fas fa-percentage"></i>
+                        <div>
+                            <h4>Attendance Tracking</h4>
+                            <p>View overall and subject-wise attendance percentage anytime</p>
+                        </div>
+                    </div>
+                    <div class="role-feature">
+                        <i class="fas fa-history"></i>
+                        <div>
+                            <h4>Session History</h4>
+                            <p>See session-by-session attendance history with details</p>
+                        </div>
+                    </div>
+                    <div class="role-feature">
+                        <i class="fas fa-file-medical"></i>
+                        <div>
+                            <h4>Leave Application</h4>
+                            <p>Apply for leave online with date range, reason, and document attachment</p>
+                        </div>
+                    </div>
+                    <div class="role-feature">
+                        <i class="fas fa-search"></i>
+                        <div>
+                            <h4>Track Leave Status</h4>
+                            <p>Real-time tracking of leave application status, edit or delete pending requests</p>
+                        </div>
+                    </div>
+                    <div class="role-feature">
+                        <i class="fas fa-download"></i>
+                        <div>
+                            <h4>View & Download Syllabus</h4>
+                            <p>Access enrolled subjects, download syllabus, see topics covered</p>
+                        </div>
+                    </div>
+                    <div class="role-feature">
+                        <i class="fas fa-bell"></i>
+                        <div>
+                            <h4>Smart Notifications</h4>
+                            <p>Low attendance alerts, class cancellation/postponement notices, announcements</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Screenshots Gallery -->
+                <div class="role-screenshots" id="screenshots-student">
+                    <div class="screenshots-header">
+                        <h4><i class="fas fa-mobile-alt"></i> Student App Screenshots</h4>
+                        <button class="btn-close-screenshots"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div class="screenshots-gallery mobile-screenshots">
+                        <!-- Screenshots loaded dynamically from API -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Getting Started</span>
+                <h2 class="section-title">Simple. Fast. <span class="gradient-text">Effective.</span></h2>
+            </div>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3>Setup</h3>
+                        <p>We configure your institution - departments, courses, subjects, and users. Import existing data via CSV.</p>
+                    </div>
+                    <div class="step-icon"><i class="fas fa-cog"></i></div>
+                </div>
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3>Deploy</h3>
+                        <p>Teachers and students download the mobile app. Admins access the web dashboard.</p>
+                    </div>
+                    <div class="step-icon"><i class="fas fa-mobile-alt"></i></div>
+                </div>
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3>Transform</h3>
+                        <p>Start marking attendance digitally. Process leaves online. Generate reports instantly.</p>
+                    </div>
+                    <div class="step-icon"><i class="fas fa-rocket"></i></div>
+                </div>
+            </div>
+            <div class="implementation-timeline">
+                <h4>Implementation Timeline</h4>
+                <div class="timeline-bar">
+                    <div class="timeline-item">
+                        <span class="week">Week 1</span>
+                        <span class="task">Setup & Configuration</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="week">Week 2</span>
+                        <span class="task">Data Migration</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="week">Week 3</span>
+                        <span class="task">Training</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="week">Week 4</span>
+                        <span class="task">Go Live!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Pricing</span>
+                <h2 class="section-title">Simple, <span class="gradient-text">Transparent</span> Pricing</h2>
+                <p class="section-description">Choose the plan that fits your institution. All plans include a 30-day free trial.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Basic</h3>
+                        <p class="pricing-subtitle">For Small Institutions</p>
+                        <div class="pricing-price">
+                            <span class="currency">₹</span>
+                            <span class="amount">Contact</span>
+                            <span class="period">for pricing</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Up to 500 students</li>
+                        <li><i class="fas fa-check"></i> 50 teachers</li>
+                        <li><i class="fas fa-check"></i> 5 departments</li>
+                        <li><i class="fas fa-check"></i> Mobile App</li>
+                        <li><i class="fas fa-check"></i> Web Dashboard</li>
+                        <li><i class="fas fa-check"></i> Basic Reports</li>
+                        <li><i class="fas fa-check"></i> Email Support</li>
+                        <li class="disabled"><i class="fas fa-times"></i> Geofencing</li>
+                        <li class="disabled"><i class="fas fa-times"></i> Bulk Import</li>
+                    </ul>
+                    <a href="#demo" class="btn btn-outline btn-block">Start Free Trial</a>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="popular-badge">Most Popular</div>
+                    <div class="pricing-header">
+                        <h3>Professional</h3>
+                        <p class="pricing-subtitle">For Growing Institutions</p>
+                        <div class="pricing-price">
+                            <span class="currency">₹</span>
+                            <span class="amount">Contact</span>
+                            <span class="period">for pricing</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Up to 2,000 students</li>
+                        <li><i class="fas fa-check"></i> 200 teachers</li>
+                        <li><i class="fas fa-check"></i> 15 departments</li>
+                        <li><i class="fas fa-check"></i> Mobile App</li>
+                        <li><i class="fas fa-check"></i> Web Dashboard</li>
+                        <li><i class="fas fa-check"></i> Advanced Reports</li>
+                        <li><i class="fas fa-check"></i> Geofencing</li>
+                        <li><i class="fas fa-check"></i> Bulk Import/Export</li>
+                        <li><i class="fas fa-check"></i> Priority Support</li>
+                    </ul>
+                    <a href="#demo" class="btn btn-primary btn-block">Start Free Trial</a>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Enterprise</h3>
+                        <p class="pricing-subtitle">For Large Institutions</p>
+                        <div class="pricing-price">
+                            <span class="amount">Custom</span>
+                            <span class="period">Contact Sales</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Unlimited students</li>
+                        <li><i class="fas fa-check"></i> Unlimited teachers</li>
+                        <li><i class="fas fa-check"></i> Unlimited departments</li>
+                        <li><i class="fas fa-check"></i> Custom Branding</li>
+                        <li><i class="fas fa-check"></i> API Access</li>
+                        <li><i class="fas fa-check"></i> Custom Reports</li>
+                        <li><i class="fas fa-check"></i> Advanced Geofencing</li>
+                        <li><i class="fas fa-check"></i> Dedicated Support</li>
+                        <li><i class="fas fa-check"></i> On-Premise Option</li>
+                    </ul>
+                    <a href="#demo" class="btn btn-outline btn-block">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROI Section -->
+    <section class="roi-section">
+        <div class="container">
+            <div class="roi-content">
+                <div class="roi-text">
+                    <span class="section-tag">ROI Calculator</span>
+                    <h2 class="section-title">See Your <span class="gradient-text">Savings</span></h2>
+                    <p>For a college with 100 teachers, ClassPulse saves:</p>
+                    <div class="roi-stats">
+                        <div class="roi-stat">
+                            <span class="roi-number">1,200+</span>
+                            <span class="roi-label">Hours/month saved on attendance</span>
+                        </div>
+                        <div class="roi-stat">
+                            <span class="roi-number">32+</span>
+                            <span class="roi-label">Hours/month saved on reports</span>
+                        </div>
+                        <div class="roi-stat">
+                            <span class="roi-number">1,000+</span>
+                            <span class="roi-label">Pages of paper eliminated</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="roi-comparison">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Metric</th>
+                                <th>Before</th>
+                                <th>With ClassPulse</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Attendance Time</td>
+                                <td class="before">5-10 min</td>
+                                <td class="after">2 min</td>
+                            </tr>
+                            <tr>
+                                <td>Report Generation</td>
+                                <td class="before">Days</td>
+                                <td class="after">Seconds</td>
+                            </tr>
+                            <tr>
+                                <td>Leave Processing</td>
+                                <td class="before">3-5 days</td>
+                                <td class="after">Same day</td>
+                            </tr>
+                            <tr>
+                                <td>Admin Work</td>
+                                <td class="before">40+ hrs/mo</td>
+                                <td class="after">8 hrs/mo</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Software Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Our Services</span>
+                <h2 class="section-title">Custom <span class="gradient-text">Software Development</span></h2>
+                <p class="section-description">Beyond ClassPulse, we build custom web and mobile solutions for your business</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card" data-tilt>
+                    <div class="service-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Web Development</h3>
+                    <p>Custom websites and web applications built with modern technologies.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> React & Vue.js</li>
+                        <li><i class="fas fa-check"></i> PHP & Laravel</li>
+                        <li><i class="fas fa-check"></i> E-commerce Solutions</li>
+                    </ul>
+                    <a href="#demo" class="service-link">Get Quote <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card" data-tilt>
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Android Development</h3>
+                    <p>Native and cross-platform mobile apps that deliver exceptional experiences.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Kotlin & Java</li>
+                        <li><i class="fas fa-check"></i> Flutter & React Native</li>
+                        <li><i class="fas fa-check"></i> Play Store Publishing</li>
+                    </ul>
+                    <a href="#demo" class="service-link">Get Quote <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card" data-tilt>
+                    <div class="service-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>UI/UX Design</h3>
+                    <p>Beautiful, intuitive interfaces that engage users and enhance brand identity.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Figma & Adobe XD</li>
+                        <li><i class="fas fa-check"></i> Prototyping</li>
+                        <li><i class="fas fa-check"></i> Brand Identity</li>
+                    </ul>
+                    <a href="#demo" class="service-link">Get Quote <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">FAQ</span>
+                <h2 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h2>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How long does implementation take?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Most institutions are up and running within 2-4 weeks, including data migration and training.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Can we import existing student and teacher data?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! ClassPulse supports bulk import via CSV files. We also offer data migration assistance.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Is the mobile app available for iOS?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Currently, ClassPulse is available for Android. iOS version is on our roadmap.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How secure is our data?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>ClassPulse uses industry-standard encryption, role-based access control, and maintains complete audit logs. Your data is hosted on secure servers with regular backups.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Can teachers mark attendance offline?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, the app supports limited offline functionality. Data syncs automatically when connection is restored.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What kind of support do you provide?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>All plans include email support and access to our knowledge base. Professional and Enterprise plans include priority support and dedicated account managers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Request Section -->
+    <section id="demo" class="demo-section">
+        <div class="container">
+            <div class="demo-wrapper">
+                <div class="demo-content">
+                    <span class="section-tag">Get Started</span>
+                    <h2 class="section-title">Request a <span class="gradient-text">Free Demo</span></h2>
+                    <p>See ClassPulse in action with a personalized demonstration. Start your 30-day free trial today.</p>
+                    <div class="demo-benefits">
+                        <div class="benefit-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>30-minute personalized demo</span>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>30-day free trial included</span>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>No credit card required</span>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Custom implementation plan</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="demo-form-wrapper">
+                    <form id="demo-form" class="demo-form" action="submit-demo.php" method="POST">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="Your name" required>
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="you@institution.edu" required>
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="9876543210" required
+                                   maxlength="10" minlength="10" pattern="[0-9]{10}"
+                                   title="Enter a valid 10-digit phone number">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="form-group">
+                            <label for="institution">Institution Name</label>
+                            <input type="text" id="institution" name="institution" placeholder="Your college/university" required>
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <div class="form-group">
+                            <label for="students">Number of Students</label>
+                            <select id="students" name="students" required>
+                                <option value="">Select range</option>
+                                <option value="0-500">Up to 500</option>
+                                <option value="500-1000">500 - 1,000</option>
+                                <option value="1000-2000">1,000 - 2,000</option>
+                                <option value="2000-5000">2,000 - 5,000</option>
+                                <option value="5000+">5,000+</option>
+                            </select>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Interested In</label>
+                            <select id="service" name="service" required>
+                                <option value="">Select service</option>
+                                <option value="classpulse">ClassPulse Demo</option>
+                                <option value="classpulse-trial">ClassPulse Free Trial</option>
+                                <option value="web">Web Development</option>
+                                <option value="android">Android Development</option>
+                                <option value="custom">Custom Solution</option>
+                            </select>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Additional Details (Optional)</label>
+                            <textarea id="message" name="message" placeholder="Tell us about your requirements..." rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg btn-block">
+                            <span>Request Demo</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Contact Us</span>
+                <h2 class="section-title">Let's <span class="gradient-text">Connect</span></h2>
+                <p class="section-description">Have questions? We're here to help.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <h4>Email Us</h4>
+                        <p><span id="site-email">hello@classpulse.co.in</span><br><span id="support-email">support@classpulse.co.in</span></p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                        <h4>Call Us</h4>
+                        <p><span id="site-phone">+91 XXXXX XXXXX</span><br>Mon-Sat, 9AM-6PM IST</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <h4>Location</h4>
+                        <p><span id="address-holding"></span><span id="site-address">India</span></p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper">
+                    <form id="contact-form" class="contact-form" action="submit-contact.php" method="POST">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" name="contact_name" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" name="contact_email" placeholder="Your Email" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" name="subject" placeholder="Subject" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="contact_message" placeholder="Your Message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <span>Send Message</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <span class="logo-icon"><i class="fas fa-graduation-cap"></i></span>
+                        <span class="logo-text">ClassPulse</span>
+                    </a>
+                    <p>Transforming attendance management for modern educational institutions. Go paperless, save time, improve efficiency.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="product-classpulse.html">ClassPulse</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#demo">Free Trial</a></li>
+                        <li><a href="#demo">Request Demo</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">Web Development</a></li>
+                        <li><a href="#services">Android Apps</a></li>
+                        <li><a href="#services">UI/UX Design</a></li>
+                        <li><a href="#services">Custom Solutions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ClassPulse. All rights reserved. | classpulse.co.in</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/3d-background.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

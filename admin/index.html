@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | ClassPulse</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <div class="bg-gradient"></div>
+
+    <!-- Login Screen -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-glow"></div>
+                <div class="login-header">
+                    <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h1>ClassPulse</h1>
+                    <p>Admin Dashboard</p>
+                </div>
+                <div id="loginError" class="alert alert-error"></div>
+                <form id="loginForm">
+                    <div class="input-group">
+                        <div class="input-icon"><i class="fas fa-envelope"></i></div>
+                        <input type="email" name="email" placeholder="Email address" required autocomplete="email">
+                        <div class="input-line"></div>
+                    </div>
+                    <div class="input-group">
+                        <div class="input-icon"><i class="fas fa-lock"></i></div>
+                        <input type="password" name="password" placeholder="Password" required autocomplete="current-password">
+                        <button type="button" class="password-toggle" onclick="togglePassword(this)"><i class="fas fa-eye"></i></button>
+                        <div class="input-line"></div>
+                    </div>
+                    <button type="submit" class="btn-login">
+                        <span>Sign In</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+                <a href="#" class="forgot-link" onclick="showForgotPassword(event)"><i class="fas fa-key"></i> Forgot Password?</a>
+                <a href="../index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Website</a>
+            </div>
+            
+            <!-- Forgot Password Form -->
+            <div class="login-card" id="forgotCard" style="display:none;">
+                <div class="login-glow"></div>
+                <div class="login-header">
+                    <div class="logo-icon"><i class="fas fa-key"></i></div>
+                    <h1>Reset Password</h1>
+                    <p>Enter your email to receive a reset link</p>
+                </div>
+                <div id="forgotError" class="alert alert-error"></div>
+                <div id="forgotSuccess" class="alert alert-success"></div>
+                <form id="forgotForm">
+                    <div class="input-group">
+                        <div class="input-icon"><i class="fas fa-envelope"></i></div>
+                        <input type="email" name="email" placeholder="Email address" required autocomplete="email">
+                        <div class="input-line"></div>
+                    </div>
+                    <button type="submit" class="btn-login">
+                        <span>Send Reset Link</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+                <a href="#" class="back-link" onclick="showLogin(event)"><i class="fas fa-arrow-left"></i> Back to Login</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <span>ClassPulse</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+            </div>
+            
+            <nav class="nav-menu">
+                <div class="nav-section">
+                    <span class="nav-label">Main</span>
+                    <a class="nav-link active" data-tab="dashboard">
+                        <i class="fas fa-th-large"></i>
+                        <span>Dashboard</span>
+                        <div class="nav-indicator"></div>
+                    </a>
+                    <a class="nav-link" data-tab="demo-requests">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Demo Requests</span>
+                        <div class="badge" id="demoBadge"></div>
+                    </a>
+                    <a class="nav-link" data-tab="messages">
+                        <i class="fas fa-envelope"></i>
+                        <span>Messages</span>
+                        <div class="badge" id="msgBadge"></div>
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-label">Content</span>
+                    <a class="nav-link" data-tab="products">
+                        <i class="fas fa-box-open"></i>
+                        <span>Products</span>
+                    </a>
+                    <a class="nav-link" data-tab="screenshots">
+                        <i class="fas fa-images"></i>
+                        <span>Screenshots</span>
+                    </a>
+                    <a class="nav-link" data-tab="email-marketing">
+                        <i class="fas fa-envelope-open-text"></i>
+                        <span>Email Marketing</span>
+                    </a>
+                    <a class="nav-link" data-tab="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-card" id="userCard">
+                    <div class="user-avatar"><span id="userInitials">AD</span></div>
+                    <div class="user-info">
+                        <span class="user-name" id="userName">Admin</span>
+                        <span class="user-role" id="userRole">Super Admin</span>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+                    <div class="page-info">
+                        <h1 id="pageTitle">Dashboard</h1>
+                        <div class="breadcrumb">
+                            <span>Admin</span>
+                            <i class="fas fa-chevron-right"></i>
+                            <span id="breadcrumbPage">Dashboard</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="header-btn" onclick="refreshData()" title="Refresh">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <div class="header-time" id="headerTime"></div>
+                </div>
+            </header>
+
+            <!-- Dashboard Tab -->
+            <div class="tab-content active" id="tab-dashboard">
+                <div class="stats-grid" id="statsGrid"></div>
+                
+                <div class="content-grid">
+                    <div class="card card-hover">
+                        <div class="card-header">
+                            <h3><i class="fas fa-calendar-check"></i> Recent Demo Requests</h3>
+                            <a class="card-link" data-tab="demo-requests">View All <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                        <div class="card-body" id="recentDemos">
+                            <div class="loading-skeleton"></div>
+                        </div>
+                    </div>
+                    <div class="card card-hover">
+                        <div class="card-header">
+                            <h3><i class="fas fa-envelope"></i> Recent Messages</h3>
+                            <a class="card-link" data-tab="messages">View All <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                        <div class="card-body" id="recentMessages">
+                            <div class="loading-skeleton"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Demo Requests Tab -->
+            <div class="tab-content" id="tab-demo-requests">
+                <div class="tab-header">
+                    <div class="filter-pills" id="demoFilters"></div>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search requests..." id="demoSearch">
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="table-container">
+                        <table class="data-table" id="demoTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Contact</th>
+                                    <th>Service</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages Tab -->
+            <div class="tab-content" id="tab-messages">
+                <div class="tab-header">
+                    <div class="filter-pills" id="msgFilters"></div>
+                    <div class="message-actions-bar" id="messageActionsBar">
+                        <label class="select-all-checkbox">
+                            <input type="checkbox" id="selectAllMessages" onchange="toggleSelectAllMessages()">
+                            <span>Select All</span>
+                        </label>
+                        <button class="btn btn-outline btn-danger-outline" id="deleteSelectedBtn" onclick="deleteSelectedMessages()" style="display:none;">
+                            <i class="fas fa-trash"></i> Delete Selected (<span id="selectedCount">0</span>)
+                        </button>
+                    </div>
+                </div>
+                <div class="messages-grid" id="messagesList"></div>
+            </div>
+
+            <!-- Products Tab -->
+            <div class="tab-content" id="tab-products">
+                <div class="card" style="margin-bottom:24px;">
+                    <div class="card-header">
+                        <h3><i class="fas fa-plus-circle"></i> <span id="productFormTitle">Add New Product</span></h3>
+                        <button class="btn btn-outline" id="cancelProductEditBtn" style="display:none;" onclick="cancelProductEdit()">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <form id="productForm" enctype="multipart/form-data">
+                            <input type="hidden" id="editProductId" value="">
+                            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:16px;">
+                                <div class="form-group">
+                                    <label>Product Name *</label>
+                                    <input type="text" name="name" id="prodName" placeholder="e.g., ClassPulse" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Slug *</label>
+                                    <input type="text" name="slug" id="prodSlug" placeholder="e.g., classpulse" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Icon (FontAwesome)</label>
+                                    <input type="text" name="icon" id="prodIcon" placeholder="fas fa-graduation-cap" value="fas fa-box">
+                                </div>
+                                <div class="form-group">
+                                    <label>Display Order</label>
+                                    <input type="number" name="display_order" id="prodOrder" value="0" min="0">
+                                </div>
+                            </div>
+                            <div class="form-group" style="margin-bottom:16px;">
+                                <label>Tagline</label>
+                                <input type="text" name="tagline" id="prodTagline" placeholder="Short catchy tagline">
+                            </div>
+                            <div class="form-group" style="margin-bottom:16px;">
+                                <label>Description</label>
+                                <textarea name="description" id="prodDesc" rows="3" placeholder="Product description"></textarea>
+                            </div>
+                            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:16px;">
+                                <div class="form-group">
+                                    <label>Page File</label>
+                                    <input type="text" name="page_file" id="prodPageFile" placeholder="product-slug.html">
+                                </div>
+                                <div class="form-group">
+                                    <label>Demo URL</label>
+                                    <input type="text" name="demo_url" id="prodDemoUrl" placeholder="#demo">
+                                </div>
+                                <div class="form-group">
+                                    <label>Product Image</label>
+                                    <input type="file" name="image" id="prodImage" accept="image/*">
+                                </div>
+                                <div class="form-group" style="display:flex;align-items:center;gap:10px;padding-top:24px;">
+                                    <input type="checkbox" name="is_featured" id="prodFeatured" style="width:auto;">
+                                    <label for="prodFeatured" style="margin:0;">Featured Product</label>
+                                </div>
+                            </div>
+                            <div class="form-group" style="margin-bottom:16px;">
+                                <label>Features (one per line)</label>
+                                <textarea name="features" id="prodFeatures" rows="4" placeholder="2-Minute Attendance&#10;Digital Leave Management&#10;Real-time Notifications"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" id="productSubmitBtn">
+                                <i class="fas fa-save"></i> <span>Save Product</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <div id="productsContainer"></div>
+            </div>
+
+            <!-- Screenshots Tab -->
+            <div class="tab-content" id="tab-screenshots">
+                <div class="card" style="margin-bottom:24px;">
+                    <div class="card-header">
+                        <h3><i class="fas fa-upload"></i> <span id="uploadFormTitle">Upload New Screenshot</span></h3>
+                        <button class="btn btn-outline" id="cancelEditBtn" style="display:none;" onclick="cancelEdit()">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <form id="screenshotForm" enctype="multipart/form-data">
+                            <input type="hidden" id="editScreenshotId" value="">
+                            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:16px;">
+                                <div class="form-group">
+                                    <label>User Role *</label>
+                                    <select name="user_role" id="ssRole" required>
+                                        <option value="">Select Role</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Title *</label>
+                                    <input type="text" name="title" id="ssTitle" placeholder="e.g., Dashboard Overview" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Display Order</label>
+                                    <input type="number" name="display_order" id="ssOrder" value="0" min="0">
+                                </div>
+                                <div class="form-group">
+                                    <label>Screenshot Image <span id="imageRequired">*</span></label>
+                                    <input type="file" name="screenshot" id="ssFile" accept="image/*">
+                                </div>
+                            </div>
+                            <div class="form-group" style="margin-bottom:16px;">
+                                <label>Description</label>
+                                <input type="text" name="description" id="ssDesc" placeholder="Brief description">
+                            </div>
+                            <button type="submit" class="btn btn-primary" id="uploadBtn">
+                                <i class="fas fa-cloud-upload-alt"></i> <span>Upload Screenshot</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <div id="screenshotsContainer"></div>
+            </div>
+
+            <!-- Email Marketing Tab -->
+            <div class="tab-content" id="tab-email-marketing">
+                <div class="email-stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon purple"><i class="fas fa-paper-plane"></i></div>
+                        <div class="stat-value" id="totalEmails">0</div>
+                        <div class="stat-label">Total Emails Sent</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fas fa-check-circle"></i></div>
+                        <div class="stat-value" id="sentEmails">0</div>
+                        <div class="stat-label">Successfully Delivered</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:rgba(239,68,68,0.12);color:var(--danger);"><i class="fas fa-times-circle"></i></div>
+                        <div class="stat-value" id="failedEmails">0</div>
+                        <div class="stat-label">Failed to Send</div>
+                    </div>
+                </div>
+                
+                <div class="email-main-grid">
+                    <!-- Send Email Form -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-paper-plane"></i> Send Marketing Email</h3>
+                        </div>
+                        <div class="card-body">
+                            <form id="sendEmailForm">
+                                <div class="form-group" style="margin-bottom:16px;">
+                                    <label>Select Template *</label>
+                                    <select id="templateSelect" required>
+                                        <option value="">Choose a template...</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" style="margin-bottom:16px;">
+                                    <label>Recipient Email *</label>
+                                    <input type="email" id="recipientEmail" placeholder="principal@college.edu" required>
+                                </div>
+                                <div class="form-group" style="margin-bottom:16px;">
+                                    <label>Recipient Name</label>
+                                    <input type="text" id="recipientName" placeholder="Dr. John Smith">
+                                    <small style="color:var(--text-muted);font-size:12px;margin-top:4px;display:block;">Used in greeting (e.g., "Dear Dr. John Smith")</small>
+                                </div>
+                                <div class="form-group" style="margin-bottom:16px;">
+                                    <label>Institution Name</label>
+                                    <input type="text" id="institutionName" placeholder="ABC College of Engineering">
+                                    <small style="color:var(--text-muted);font-size:12px;margin-top:4px;display:block;">Personalize the email with their institution name</small>
+                                </div>
+                                <div class="form-group" style="margin-bottom:16px;">
+                                    <label>Custom Subject (Optional)</label>
+                                    <input type="text" id="customSubject" placeholder="Leave empty to use template subject">
+                                </div>
+                                <button type="submit" class="btn btn-primary" id="sendEmailBtn">
+                                    <i class="fas fa-paper-plane"></i> Send Email
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <!-- Email Preview -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-eye"></i> Email Preview</h3>
+                            <button class="btn btn-outline" onclick="refreshEmailPreview()">
+                                <i class="fas fa-sync"></i> Refresh
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="email-preview-frame" id="emailPreviewFrame">
+                                <div class="preview-placeholder">
+                                    <i class="fas fa-envelope-open-text"></i>
+                                    <p>Select a template to preview</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Templates List -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-file-alt"></i> Email Templates</h3>
+                        </div>
+                        <div class="card-body" style="padding:0;">
+                            <div class="email-template-list" id="emailTemplateList">
+                                <div class="empty-state" style="padding:40px;">
+                                    <i class="fas fa-spinner fa-spin" style="font-size:24px;margin-bottom:10px;"></i>
+                                    <p>Loading templates...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Campaigns -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-history"></i> Recent Campaigns</h3>
+                        </div>
+                        <div class="card-body" style="padding:0;">
+                            <div class="email-campaign-list" id="emailCampaignList">
+                                <div class="empty-state" style="padding:40px;">
+                                    <i class="fas fa-spinner fa-spin" style="font-size:24px;margin-bottom:10px;"></i>
+                                    <p>Loading campaigns...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Email Success/Error Modal -->
+            <div class="modal-overlay" id="emailResultModal">
+                <div class="modal" style="max-width:420px;text-align:center;">
+                    <div class="email-modal-icon" id="emailModalIcon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h2 id="emailModalTitle" style="margin-bottom:12px;">Email Sent Successfully!</h2>
+                    <p id="emailModalMessage" style="color:var(--text-muted);margin-bottom:16px;">Your marketing email has been delivered.</p>
+                    <div class="email-modal-recipient" id="emailModalRecipient"></div>
+                    <div class="modal-footer" style="justify-content:center;border:none;padding-top:24px;">
+                        <button class="btn btn-primary" onclick="closeModal('emailResultModal')">Got it!</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div class="tab-content" id="tab-settings">
+                <div class="settings-grid">
+                    <!-- Site Information -->
+                    <div class="card settings-card" data-card="siteInfo">
+                        <div class="card-header">
+                            <h3><i class="fas fa-globe"></i> Site Information</h3>
+                            <button type="button" class="btn btn-outline btn-edit-card" onclick="toggleSettingsEdit('siteInfo')">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <form id="siteInfoForm">
+                                <div class="form-group" style="margin-bottom:16px;">
+                                    <label>Site Name</label>
+                                    <input type="text" id="setting_site_name" placeholder="ClassPulse" disabled>
+                                </div>
+                                <div class="form-group" style="margin-bottom:16px;">
+                                    <label>Site Tagline</label>
+                                    <input type="text" id="setting_site_tagline" placeholder="Complete Attendance Management System" disabled>
+                                </div>
+                                <div class="form-group" style="margin-bottom:16px;">
+                                    <label>Address Holding</label>
+                                    <input type="text" id="setting_address_holding" placeholder="Building/Holding No." disabled>
+                                </div>
+                                <div class="form-group" style="margin-bottom:16px;">
+                                    <label>Site Address</label>
+                                    <input type="text" id="setting_site_address" placeholder="India" disabled>
+                                </div>
+                                <div class="settings-actions">
+                                    <button type="button" class="btn btn-outline" onclick="cancelSettingsEdit('siteInfo')">
+                                        <i class="fas fa-times"></i> Cancel
+                                    </button>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save"></i> Save
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Contact Information -->
+                    <div class="card settings-card" data-card="contactInfo">
+                        <div class="card-header">
+                            <h3><i class="fas fa-address-book"></i> Contact Information</h3>
+                            <button type="button" class="btn btn-outline btn-edit-card" onclick="toggleSettingsEdit('contactInfo')">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <form id="contactInfoForm">
+                                <div class="form-group" style="margin-bottom:16px;">
+                                    <label>Primary Email</label>
+                                    <input type="email" id="setting_site_email" placeholder="hello@classpulse.co.in" disabled>
+                                </div>
+                                <div class="form-group" style="margin-bottom:16px;">
+                                    <label>Support Email</label>
+                                    <input type="email" id="setting_support_email" placeholder="support@classpulse.co.in" disabled>
+                                </div>
+                                <div class="form-group" style="margin-bottom:16px;">
+                                    <label>Phone Number</label>
+                                    <input type="text" id="setting_site_phone" placeholder="+91 XXXXX XXXXX" disabled>
+                                </div>
+                                <div class="settings-actions">
+                                    <button type="button" class="btn btn-outline" onclick="cancelSettingsEdit('contactInfo')">
+                                        <i class="fas fa-times"></i> Cancel
+                                    </button>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save"></i> Save
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Security Settings -->
+                    <div class="card settings-card" data-card="security">
+                        <div class="card-header">
+                            <h3><i class="fas fa-shield-alt"></i> Security Settings</h3>
+                            <button type="button" class="btn btn-outline btn-edit-card" onclick="toggleSettingsEdit('security')">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <form id="securityForm">
+                                <div class="form-group" style="margin-bottom:16px;">
+                                    <label>Max Login Attempts</label>
+                                    <input type="number" id="setting_max_login_attempts" min="1" max="20" placeholder="5" disabled>
+                                </div>
+                                <div class="form-group" style="margin-bottom:16px;">
+                                    <label>Lockout Duration (minutes)</label>
+                                    <input type="number" id="setting_lockout_duration" min="1" max="120" placeholder="30" disabled>
+                                </div>
+                                <div class="form-group" style="margin-bottom:16px;">
+                                    <label>Session Lifetime (minutes)</label>
+                                    <input type="number" id="setting_session_lifetime" min="15" max="480" placeholder="120" disabled>
+                                </div>
+                                <div class="settings-actions">
+                                    <button type="button" class="btn btn-outline" onclick="cancelSettingsEdit('security')">
+                                        <i class="fas fa-times"></i> Cancel
+                                    </button>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save"></i> Save
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- System Settings -->
+                    <div class="card settings-card" data-card="system">
+                        <div class="card-header">
+                            <h3><i class="fas fa-sliders-h"></i> System Settings</h3>
+                            <button type="button" class="btn btn-outline btn-edit-card" onclick="toggleSettingsEdit('system')">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <form id="systemForm">
+                                <div class="form-group" style="margin-bottom:16px;">
+                                    <label>Maintenance Mode</label>
+                                    <select id="setting_maintenance_mode" disabled>
+                                        <option value="false">Disabled</option>
+                                        <option value="true">Enabled</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" style="margin-bottom:16px;">
+                                    <label>Allow Demo Requests</label>
+                                    <select id="setting_allow_demo_requests" disabled>
+                                        <option value="true">Enabled</option>
+                                        <option value="false">Disabled</option>
+                                    </select>
+                                </div>
+                                <div class="settings-actions">
+                                    <button type="button" class="btn btn-outline" onclick="cancelSettingsEdit('system')">
+                                        <i class="fas fa-times"></i> Cancel
+                                    </button>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save"></i> Save
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- SMTP / Email Settings -->
+                    <div class="card settings-card" data-card="smtp">
+                        <div class="card-header">
+                            <h3><i class="fas fa-envelope-open-text"></i> Email / SMTP Settings</h3>
+                            <button type="button" class="btn btn-outline btn-edit-card" onclick="toggleSettingsEdit('smtp')">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <form id="smtpForm">
+                                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:16px;">
+                                    <div class="form-group">
+                                        <label>SMTP Host</label>
+                                        <input type="text" id="setting_smtp_host" placeholder="smtp.example.com" disabled>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>SMTP Port</label>
+                                        <input type="number" id="setting_smtp_port" placeholder="465" disabled>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Encryption</label>
+                                        <select id="setting_smtp_encryption" disabled>
+                                            <option value="ssl">SSL (Port 465)</option>
+                                            <option value="tls">TLS (Port 587)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:16px;">
+                                    <div class="form-group">
+                                        <label>SMTP Username</label>
+                                        <input type="text" id="setting_smtp_user" placeholder="your@email.com" disabled>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>SMTP Password</label>
+                                        <div class="password-input-wrapper">
+                                            <input type="password" id="setting_smtp_pass" placeholder="••••••••" disabled>
+                                            <button type="button" class="password-toggle-settings" onclick="togglePasswordSettings(this)"><i class="fas fa-eye"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:16px;">
+                                    <div class="form-group">
+                                        <label>From Email</label>
+                                        <input type="email" id="setting_smtp_from" placeholder="noreply@example.com" disabled>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>From Name</label>
+                                        <input type="text" id="setting_smtp_from_name" placeholder="ClassPulse" disabled>
+                                    </div>
+                                </div>
+                                <div class="settings-actions">
+                                    <button type="button" class="btn btn-outline" onclick="cancelSettingsEdit('smtp')">
+                                        <i class="fas fa-times"></i> Cancel
+                                    </button>
+                                    <button type="button" class="btn btn-outline" onclick="testSmtpConnection()" id="testSmtpBtn">
+                                        <i class="fas fa-plug"></i> Test Connection
+                                    </button>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save"></i> Save
+                                    </button>
+                                </div>
+                            </form>
+                            <div id="smtpTestResult" style="margin-top:16px;display:none;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Analytics -->
+                    <div class="card settings-card" data-card="analytics">
+                        <div class="card-header">
+                            <h3><i class="fas fa-chart-line"></i> Analytics & Tracking</h3>
+                            <button type="button" class="btn btn-outline btn-edit-card" onclick="toggleSettingsEdit('analytics')">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <form id="analyticsForm">
+                                <div class="form-group" style="margin-bottom:16px;">
+                                    <label>Google Analytics ID</label>
+                                    <input type="text" id="setting_google_analytics_id" placeholder="G-XXXXXXXXXX" disabled>
+                                </div>
+                                <div class="form-group" style="margin-bottom:16px;">
+                                    <label>Facebook Pixel ID</label>
+                                    <input type="text" id="setting_facebook_pixel_id" placeholder="XXXXXXXXXXXXXXX" disabled>
+                                </div>
+                                <div class="settings-actions">
+                                    <button type="button" class="btn btn-outline" onclick="cancelSettingsEdit('analytics')">
+                                        <i class="fas fa-times"></i> Cancel
+                                    </button>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save"></i> Save
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Testing Tools (Development Only) -->
+                    <div class="card settings-card testing-tools-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-flask"></i> Testing Tools</h3>
+                            <span class="badge-warning"><i class="fas fa-exclamation-triangle"></i> Dev Only</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="testing-warning">
+                                <i class="fas fa-exclamation-circle"></i>
+                                These actions are irreversible. Use only in testing/development environment.
+                            </p>
+                            <div class="testing-actions">
+                                <div class="testing-action-item">
+                                    <div class="testing-action-info">
+                                        <h4><i class="fas fa-calendar-times"></i> Clear Demo Requests</h4>
+                                        <p>Delete all demo requests from the database</p>
+                                    </div>
+                                    <button class="btn btn-danger-outline" onclick="clearTableData('demo_requests')">
+                                        <i class="fas fa-trash"></i> Clear
+                                    </button>
+                                </div>
+                                <div class="testing-action-item">
+                                    <div class="testing-action-info">
+                                        <h4><i class="fas fa-envelope-open"></i> Clear Messages</h4>
+                                        <p>Delete all contact messages from the database</p>
+                                    </div>
+                                    <button class="btn btn-danger-outline" onclick="clearTableData('contact_messages')">
+                                        <i class="fas fa-trash"></i> Clear
+                                    </button>
+                                </div>
+                                <div class="testing-action-item">
+                                    <div class="testing-action-info">
+                                        <h4><i class="fas fa-reply-all"></i> Clear Replies</h4>
+                                        <p>Delete all sent replies from the database</p>
+                                    </div>
+                                    <button class="btn btn-danger-outline" onclick="clearTableData('message_replies')">
+                                        <i class="fas fa-trash"></i> Clear
+                                    </button>
+                                </div>
+                                <div class="testing-action-item">
+                                    <div class="testing-action-info">
+                                        <h4><i class="fas fa-broom"></i> Clear All Test Data</h4>
+                                        <p>Delete demo requests, messages, and replies at once</p>
+                                    </div>
+                                    <button class="btn btn-danger" onclick="clearAllTestData()">
+                                        <i class="fas fa-trash-alt"></i> Clear All
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Message Modal -->
+    <div class="modal-overlay" id="messageModal">
+        <div class="modal" style="max-width:700px;">
+            <div class="modal-header">
+                <h2 id="modalSubject"></h2>
+                <button class="modal-close" onclick="closeModal('messageModal')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-meta" id="modalMeta"></div>
+            <div class="modal-body" id="modalBody"></div>
+            
+            <!-- Previous Replies Section -->
+            <div class="previous-replies-section" id="previousRepliesSection">
+                <div class="replies-header" onclick="toggleRepliesSection()">
+                    <i class="fas fa-history"></i> Previous Replies <span id="repliesCount">(0)</span>
+                    <i class="fas fa-chevron-down replies-chevron"></i>
+                </div>
+                <div class="replies-list-container" id="repliesListContainer">
+                    <div class="replies-list" id="repliesList">
+                        <!-- Replies will be loaded here -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Reply Section -->
+            <div class="message-reply-section" id="replySection">
+                <div class="reply-toggle" onclick="toggleReplyForm()">
+                    <i class="fas fa-reply"></i> Write a Reply
+                    <i class="fas fa-chevron-down reply-chevron"></i>
+                </div>
+                <div class="reply-form-container" id="replyFormContainer">
+                    <form id="replyForm">
+                        <input type="hidden" id="replyToEmail">
+                        <input type="hidden" id="replyToName">
+                        <input type="hidden" id="replyMessageId">
+                        <input type="hidden" id="replyOriginalSubject">
+                        
+                        <!-- Reply Templates -->
+                        <div class="reply-templates">
+                            <label>Quick Templates</label>
+                            <div class="template-chips">
+                                <button type="button" class="template-chip" onclick="useReplyTemplate('demo_scheduled')">
+                                    <i class="fas fa-calendar-check"></i> Demo Scheduled
+                                </button>
+                                <button type="button" class="template-chip" onclick="useReplyTemplate('demo_followup')">
+                                    <i class="fas fa-clock"></i> Demo Follow-up
+                                </button>
+                                <button type="button" class="template-chip" onclick="useReplyTemplate('thank_you')">
+                                    <i class="fas fa-heart"></i> Thank You
+                                </button>
+                                <button type="button" class="template-chip" onclick="useReplyTemplate('more_info')">
+                                    <i class="fas fa-info-circle"></i> More Info Needed
+                                </button>
+                                <button type="button" class="template-chip" onclick="useReplyTemplate('pricing')">
+                                    <i class="fas fa-tag"></i> Pricing Info
+                                </button>
+                                <button type="button" class="template-chip" onclick="useReplyTemplate('support')">
+                                    <i class="fas fa-headset"></i> Support Response
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group" style="margin-bottom:16px;">
+                            <label>Subject</label>
+                            <input type="text" id="replySubject" placeholder="Re: Original Subject" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom:16px;">
+                            <label>Your Message</label>
+                            <textarea id="replyMessage" rows="8" placeholder="Type your reply here..." required></textarea>
+                        </div>
+                        <div class="reply-actions">
+                            <button type="button" class="btn btn-outline" onclick="clearReplyForm()">
+                                <i class="fas fa-eraser"></i> Clear
+                            </button>
+                            <button type="button" class="btn btn-outline" onclick="toggleReplyForm()">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                            <button type="submit" class="btn btn-primary" id="sendReplyBtn">
+                                <i class="fas fa-paper-plane"></i> Send Reply
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('messageModal')">Close</button>
+                <a id="modalReply" href="" class="btn btn-outline" target="_blank"><i class="fas fa-external-link-alt"></i> Open in Email Client</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Demo Edit Modal -->
+    <div class="modal-overlay" id="demoEditModal">
+        <div class="modal" style="max-width:500px;">
+            <div class="modal-header">
+                <h2><i class="fas fa-edit"></i> Edit Demo Request</h2>
+                <button class="modal-close" onclick="closeModal('demoEditModal')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="demoEditForm">
+                    <input type="hidden" id="editDemoId">
+                    <div class="form-group" style="margin-bottom:16px;">
+                        <label>Name</label>
+                        <input type="text" id="editDemoName" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom:16px;">
+                        <label>Email</label>
+                        <input type="email" id="editDemoEmail" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom:16px;">
+                        <label>Phone</label>
+                        <input type="text" id="editDemoPhone">
+                    </div>
+                    <div class="form-group" style="margin-bottom:16px;">
+                        <label>Institution</label>
+                        <input type="text" id="editDemoInstitution">
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+                        <div class="form-group">
+                            <label>Service</label>
+                            <select id="editDemoService">
+                                <option value="classpulse">ClassPulse</option>
+                                <option value="classpulse-trial">ClassPulse Trial</option>
+                                <option value="web">Web Development</option>
+                                <option value="android">Android App</option>
+                                <option value="custom">Custom Solution</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select id="editDemoStatus">
+                                <option value="pending">Pending</option>
+                                <option value="contacted">Contacted</option>
+                                <option value="demo_scheduled">Demo Scheduled</option>
+                                <option value="completed">Completed</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom:16px;">
+                        <label>Notes</label>
+                        <textarea id="editDemoNotes" rows="3" style="width:100%;padding:10px;background:var(--dark-200);border:1px solid var(--glass-border);border-radius:var(--radius-sm);color:var(--text-primary);resize:vertical;"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('demoEditModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveDemoEdit()"><i class="fas fa-save"></i> Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Demo View Modal (with Reply Feature) -->
+    <div class="modal-overlay" id="demoViewModal">
+        <div class="modal" style="max-width:700px;">
+            <div class="modal-header">
+                <h2><i class="fas fa-calendar-check"></i> Demo Request Details</h2>
+                <button class="modal-close" onclick="closeModal('demoViewModal')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-meta" id="demoModalMeta"></div>
+            <div class="modal-body" id="demoModalBody"></div>
+            
+            <!-- Previous Replies Section -->
+            <div class="previous-replies-section" id="demoPreviousRepliesSection">
+                <div class="replies-header" onclick="toggleDemoRepliesSection()">
+                    <i class="fas fa-history"></i> Previous Replies <span id="demoRepliesCount">(0)</span>
+                    <i class="fas fa-chevron-down replies-chevron"></i>
+                </div>
+                <div class="replies-list-container" id="demoRepliesListContainer">
+                    <div class="replies-list" id="demoRepliesList">
+                        <!-- Replies will be loaded here -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Reply Section -->
+            <div class="message-reply-section" id="demoReplySection">
+                <div class="reply-toggle" onclick="toggleDemoReplyForm()">
+                    <i class="fas fa-reply"></i> Write a Reply
+                    <i class="fas fa-chevron-down reply-chevron"></i>
+                </div>
+                <div class="reply-form-container" id="demoReplyFormContainer">
+                    <form id="demoReplyForm">
+                        <input type="hidden" id="demoReplyToEmail">
+                        <input type="hidden" id="demoReplyToName">
+                        <input type="hidden" id="demoReplyDemoId">
+                        
+                        <!-- Reply Templates -->
+                        <div class="reply-templates">
+                            <label>Quick Templates</label>
+                            <div class="template-chips">
+                                <button type="button" class="template-chip" onclick="useDemoReplyTemplate('demo_scheduled')">
+                                    <i class="fas fa-calendar-check"></i> Demo Scheduled
+                                </button>
+                                <button type="button" class="template-chip" onclick="useDemoReplyTemplate('demo_followup')">
+                                    <i class="fas fa-clock"></i> Demo Follow-up
+                                </button>
+                                <button type="button" class="template-chip" onclick="useDemoReplyTemplate('thank_you')">
+                                    <i class="fas fa-heart"></i> Thank You
+                                </button>
+                                <button type="button" class="template-chip" onclick="useDemoReplyTemplate('more_info')">
+                                    <i class="fas fa-info-circle"></i> More Info Needed
+                                </button>
+                                <button type="button" class="template-chip" onclick="useDemoReplyTemplate('pricing')">
+                                    <i class="fas fa-tag"></i> Pricing Info
+                                </button>
+                                <button type="button" class="template-chip" onclick="useDemoReplyTemplate('support')">
+                                    <i class="fas fa-headset"></i> Support Response
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group" style="margin-bottom:16px;">
+                            <label>Subject</label>
+                            <input type="text" id="demoReplySubject" placeholder="Re: Demo Request" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom:16px;">
+                            <label>Your Message</label>
+                            <textarea id="demoReplyMessage" rows="8" placeholder="Type your reply here..." required></textarea>
+                        </div>
+                        <div class="reply-actions">
+                            <button type="button" class="btn btn-outline" onclick="clearDemoReplyForm()">
+                                <i class="fas fa-eraser"></i> Clear
+                            </button>
+                            <button type="button" class="btn btn-outline" onclick="toggleDemoReplyForm()">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                            <button type="submit" class="btn btn-primary" id="sendDemoReplyBtn">
+                                <i class="fas fa-paper-plane"></i> Send Reply
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('demoViewModal')">Close</button>
+                <a id="demoModalReply" href="" class="btn btn-outline" target="_blank"><i class="fas fa-external-link-alt"></i> Open in Email Client</a>
+                <button class="btn btn-primary" onclick="openDemoEditFromView()"><i class="fas fa-edit"></i> Edit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screenshot Preview Modal -->
+    <div class="ss-preview-modal" id="ssPreviewModal">
+        <span class="preview-close" onclick="closeSSPreview()"><i class="fas fa-times"></i></span>
+        <span class="preview-nav prev" onclick="navigateSS(-1)"><i class="fas fa-chevron-left"></i></span>
+        <img src="" alt="" id="ssPreviewImg">
+        <span class="preview-nav next" onclick="navigateSS(1)"><i class="fas fa-chevron-right"></i></span>
+        <div class="preview-info">
+            <h4 id="ssPreviewTitle"></h4>
+            <p id="ssPreviewDesc"></p>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteConfirmModal">
+        <div class="modal delete-confirm-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-exclamation-triangle" style="color:var(--danger);"></i> Confirm Deletion</h2>
+                <button class="modal-close" onclick="closeModal('deleteConfirmModal')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" style="text-align:center;padding:32px;">
+                <div class="delete-icon-wrapper">
+                    <i class="fas fa-trash-alt"></i>
+                </div>
+                <h3 id="deleteConfirmTitle" style="margin-bottom:12px;color:var(--text-primary);">Delete Message?</h3>
+                <p id="deleteConfirmText" style="color:var(--text-muted);margin-bottom:24px;">This action cannot be undone. The selected message(s) will be permanently deleted.</p>
+                <div class="delete-confirm-details" id="deleteConfirmDetails"></div>
+            </div>
+            <div class="modal-footer" style="justify-content:center;gap:16px;">
+                <button class="btn btn-outline" onclick="closeModal('deleteConfirmModal')">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+                <button class="btn btn-danger" id="confirmDeleteBtn" onclick="confirmDeleteMessages()">
+                    <i class="fas fa-trash"></i> Yes, Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassPulse - Smart Academic Management Platform | Product Details</title>
+    <meta name="description" content="Explore ClassPulse features, screenshots, and capabilities. The complete attendance management solution for educational institutions.">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Product Page Specific Styles */
+        .product-hero-section {
+            padding: 160px 0 100px;
+            background: linear-gradient(135deg, #fafbfc 0%, #f0f4ff 50%, #fdf4ff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-hero-section::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        .product-hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .product-hero-text .product-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(16, 185, 129, 0.2) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #059669;
+            margin-bottom: 24px;
+        }
+        
+        .product-hero-text h1 {
+            font-size: clamp(36px, 4.5vw, 56px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -0.03em;
+        }
+        
+        .product-hero-text .tagline {
+            font-size: 20px;
+            color: #64748b;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+        
+        .product-hero-text .quick-stats {
+            display: flex;
+            gap: 32px;
+            margin-bottom: 36px;
+            flex-wrap: wrap;
+        }
+        
+        .quick-stat {
+            text-align: center;
+        }
+        
+        .quick-stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .quick-stat-label {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 500;
+        }
+        
+        .product-hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        
+        .product-hero-visual {
+            position: relative;
+        }
+        
+        .app-mockup {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 580px;
+        }
+        
+        .mockup-phone {
+            width: 280px;
+            height: 560px;
+            background: linear-gradient(145deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 40px;
+            padding: 12px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255,255,255,0.1);
+            position: absolute;
+            left: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+        }
+        
+        .mockup-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #6366f1 0%, #8b5cf6 100%);
+            border-radius: 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .mockup-screen i {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .mockup-screen h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .mockup-screen p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        .mockup-dashboard {
+            position: absolute;
+            right: -40px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 320px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            padding: 20px;
+            z-index: 3;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .dashboard-header .avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        .dashboard-header .info h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e293b;
+            margin: 0;
+        }
+        
+        .dashboard-header .info span {
+            font-size: 12px;
+            color: #64748b;
+        }
+        
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .dash-stat {
+            background: #f8fafc;
+            padding: 14px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .dash-stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        
+        .dash-stat-label {
+            font-size: 11px;
+            color: #64748b;
+        }
+        
+        /* Platforms Section */
+        .platforms-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 60px;
+        }
+        
+        .platform-card {
+            background: linear-gradient(145deg, #fafbfc 0%, #ffffff 100%);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            border-radius: 24px;
+            padding: 40px 32px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+        
+        .platform-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.15);
+            border-color: rgba(99, 102, 241, 0.2);
+        }
+        
+        .platform-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.15) 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: #6366f1;
+        }
+        
+        .platform-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #1e293b;
+        }
+        
+        .platform-card p {
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .platform-features {
+            text-align: left;
+        }
+        
+        .platform-features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            font-size: 14px;
+            color: #475569;
+        }
+        
+        .platform-features li i {
+            color: #10b981;
+            font-size: 12px;
+        }
+        
+        /* Module Cards Section */
+        .modules-section {
+            padding: 100px 0;
+            background: linear-gradient(180deg, #f8fafc 0%, #f0f4ff 100%);
+        }
+        
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 60px;
+        }
+        
+        .module-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+        
+        .module-card:hover {
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.1);
+            transform: translateX(8px);
+        }
+        
+        .module-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        
+        .module-icon.attendance { background: linear-gradient(135deg, #dbeafe, #bfdbfe); color: #2563eb; }
+        .module-icon.leave { background: linear-gradient(135deg, #dcfce7, #bbf7d0); color: #16a34a; }
+        .module-icon.reports { background: linear-gradient(135deg, #fef3c7, #fde68a); color: #d97706; }
+        .module-icon.notifications { background: linear-gradient(135deg, #fce7f3, #fbcfe8); color: #db2777; }
+        .module-icon.syllabus { background: linear-gradient(135deg, #e0e7ff, #c7d2fe); color: #4f46e5; }
+        .module-icon.security { background: linear-gradient(135deg, #f3e8ff, #e9d5ff); color: #9333ea; }
+        
+        .module-content h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #1e293b;
+        }
+        
+        .module-content p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        
+        .module-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .module-tags span {
+            background: #f1f5f9;
+            color: #475569;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        /* Screenshots Gallery */
+        .gallery-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .gallery-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 48px;
+            flex-wrap: wrap;
+        }
+        
+        .gallery-tab {
+            padding: 14px 28px;
+            border: 2px solid #e5e7eb;
+            border-radius: 100px;
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            color: #64748b;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .gallery-tab:hover {
+            border-color: #6366f1;
+            color: #6366f1;
+        }
+        
+        .gallery-tab.active {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+            border-color: transparent;
+        }
+        
+        .gallery-tab .count {
+            background: rgba(0,0,0,0.1);
+            padding: 2px 10px;
+            border-radius: 100px;
+            font-size: 12px;
+        }
+        
+        .gallery-tab.active .count {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .gallery-content {
+            display: none;
+        }
+        
+        .gallery-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        
+        .gallery-grid.mobile {
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        }
+        
+        .gallery-item {
+            background: #f8fafc;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .gallery-item figcaption {
+            padding: 16px;
+            font-size: 14px;
+            color: #475569;
+            font-weight: 500;
+            text-align: center;
+            background: white;
+        }
+        
+        .gallery-empty {
+            text-align: center;
+            padding: 80px 20px;
+            color: #94a3b8;
+        }
+        
+        .gallery-empty i {
+            font-size: 48px;
+            margin-bottom: 16px;
+            display: block;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+            text-align: center;
+            color: white;
+        }
+        
+        .cta-section h2 {
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .cta-buttons .btn-white {
+            background: white;
+            color: #6366f1;
+            padding: 16px 36px;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .cta-buttons .btn-white:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .cta-buttons .btn-outline-white {
+            background: transparent;
+            color: white;
+            padding: 16px 36px;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            border: 2px solid rgba(255,255,255,0.4);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .cta-buttons .btn-outline-white:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+        }
+        
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .lightbox.active { display: flex; }
+        
+        .lightbox img {
+            max-width: 90%;
+            max-height: 85vh;
+            border-radius: 12px;
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 32px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+        
+        .lightbox-close:hover { opacity: 1; }
+        
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 32px;
+            cursor: pointer;
+            opacity: 0.5;
+            padding: 20px;
+            transition: opacity 0.3s;
+        }
+        
+        .lightbox-nav:hover { opacity: 1; }
+        .lightbox-nav.prev { left: 20px; }
+        .lightbox-nav.next { right: 20px; }
+        
+        .lightbox-caption {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            background: rgba(0,0,0,0.6);
+            padding: 12px 24px;
+            border-radius: 100px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .product-hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .product-hero-text .quick-stats {
+                justify-content: center;
+            }
+            
+            .product-hero-actions {
+                justify-content: center;
+            }
+            
+            .product-hero-visual {
+                margin-top: 40px;
+                padding: 0 20px;
+            }
+            
+            .app-mockup {
+                flex-direction: column;
+                gap: 32px;
+                align-items: center;
+            }
+            
+            .mockup-dashboard {
+                position: relative;
+                right: auto;
+                top: auto;
+                transform: none;
+                width: calc(100% - 40px);
+                max-width: 340px;
+                margin: 0 auto;
+            }
+            
+            .platforms-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .product-hero-section {
+                padding: 120px 0 60px;
+            }
+            
+            .product-hero-visual {
+                padding: 0 16px;
+            }
+            
+            .app-mockup {
+                gap: 24px;
+            }
+            
+            .mockup-phone {
+                width: 180px;
+                height: 360px;
+            }
+            
+            .mockup-screen i {
+                font-size: 40px;
+                margin-bottom: 12px;
+            }
+            
+            .mockup-screen h3 {
+                font-size: 18px;
+            }
+            
+            .mockup-screen p {
+                font-size: 12px;
+            }
+            
+            .mockup-dashboard {
+                width: calc(100% - 32px);
+                max-width: 280px;
+                padding: 14px;
+            }
+            
+            .dashboard-header {
+                gap: 10px;
+                margin-bottom: 12px;
+                padding-bottom: 12px;
+            }
+            
+            .dashboard-header .avatar {
+                width: 32px;
+                height: 32px;
+                font-size: 14px;
+            }
+            
+            .dashboard-header .info h4 {
+                font-size: 13px;
+            }
+            
+            .dashboard-header .info span {
+                font-size: 11px;
+            }
+            
+            .dashboard-stats {
+                gap: 8px;
+            }
+            
+            .dash-stat {
+                padding: 10px 8px;
+            }
+            
+            .dash-stat-value {
+                font-size: 14px;
+            }
+            
+            .dash-stat-label {
+                font-size: 9px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-grid.mobile {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .mockup-phone {
+                width: 160px;
+                height: 320px;
+            }
+            
+            .mockup-dashboard {
+                width: calc(100% - 24px);
+                max-width: 260px;
+                padding: 12px;
+            }
+            
+            .dash-stat-value {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon"><i class="fas fa-graduation-cap"></i></span>
+                <span class="logo-text">ClassPulse</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="product-classpulse.html" class="active">ClassPulse</a></li>
+                <li><a href="index.html#features">Features</a></li>
+                <li><a href="index.html#pricing">Pricing</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <a href="index.html#demo" class="btn btn-primary nav-cta">Request Demo</a>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Product Hero -->
+    <section class="product-hero-section">
+        <div class="container">
+            <div class="product-hero-content">
+                <div class="product-hero-text">
+                    <div class="product-badge">
+                        <i class="fas fa-check-circle"></i>
+                        Trusted by 50+ Institutions
+                    </div>
+                    <h1>
+                        <span class="gradient-text">ClassPulse</span><br>
+                        Academic Management
+                    </h1>
+                    <p class="tagline">
+                        The all-in-one platform for attendance tracking, leave management, 
+                        and academic analytics. Built for modern educational institutions.
+                    </p>
+                    <div class="quick-stats">
+                        <div class="quick-stat">
+                            <div class="quick-stat-value">2 min</div>
+                            <div class="quick-stat-label">Attendance Time</div>
+                        </div>
+                        <div class="quick-stat">
+                            <div class="quick-stat-value">80%</div>
+                            <div class="quick-stat-label">Less Admin Work</div>
+                        </div>
+                        <div class="quick-stat">
+                            <div class="quick-stat-value">Zero</div>
+                            <div class="quick-stat-label">Paper Required</div>
+                        </div>
+                    </div>
+                    <div class="product-hero-actions">
+                        <a href="index.html#demo" class="btn btn-primary btn-lg">
+                            <span>Start Free Trial</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="#gallery" class="btn btn-outline btn-lg">
+                            <span>View Screenshots</span>
+                            <i class="fas fa-images"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="product-hero-visual">
+                    <div class="app-mockup">
+                        <div class="mockup-phone">
+                            <div class="mockup-screen">
+                                <i class="fas fa-graduation-cap"></i>
+                                <h3>ClassPulse</h3>
+                                <p>Teacher & Student App</p>
+                            </div>
+                        </div>
+                        <div class="mockup-dashboard">
+                            <div class="dashboard-header">
+                                <div class="avatar"><i class="fas fa-user"></i></div>
+                                <div class="info">
+                                    <h4>Admin Dashboard</h4>
+                                    <span>Web Portal</span>
+                                </div>
+                            </div>
+                            <div class="dashboard-stats">
+                                <div class="dash-stat">
+                                    <div class="dash-stat-value">2,450</div>
+                                    <div class="dash-stat-label">Students</div>
+                                </div>
+                                <div class="dash-stat">
+                                    <div class="dash-stat-value">156</div>
+                                    <div class="dash-stat-label">Teachers</div>
+                                </div>
+                                <div class="dash-stat">
+                                    <div class="dash-stat-value">94.2%</div>
+                                    <div class="dash-stat-label">Attendance</div>
+                                </div>
+                                <div class="dash-stat">
+                                    <div class="dash-stat-value">12</div>
+                                    <div class="dash-stat-label">Departments</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Platforms Section -->
+    <section class="platforms-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Available On</span>
+                <h2 class="section-title">One Platform, <span class="gradient-text">Multiple Access Points</span></h2>
+                <p class="section-description">Access ClassPulse from anywhere - mobile apps for daily use, web dashboard for administration</p>
+            </div>
+            <div class="platforms-grid">
+                <div class="platform-card">
+                    <div class="platform-icon">
+                        <i class="fab fa-android"></i>
+                    </div>
+                    <h3>Android App</h3>
+                    <p>Native Android app for teachers and students with offline support</p>
+                    <ul class="platform-features">
+                        <li><i class="fas fa-check"></i> Quick attendance marking</li>
+                        <li><i class="fas fa-check"></i> Leave applications</li>
+                        <li><i class="fas fa-check"></i> Push notifications</li>
+                        <li><i class="fas fa-check"></i> Offline mode</li>
+                        <li><i class="fas fa-check"></i> Photo verification</li>
+                    </ul>
+                </div>
+                <div class="platform-card">
+                    <div class="platform-icon">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <h3>Web Dashboard</h3>
+                    <p>Comprehensive admin panel for institution management</p>
+                    <ul class="platform-features">
+                        <li><i class="fas fa-check"></i> User management</li>
+                        <li><i class="fas fa-check"></i> Report generation</li>
+                        <li><i class="fas fa-check"></i> Analytics dashboard</li>
+                        <li><i class="fas fa-check"></i> Bulk operations</li>
+                        <li><i class="fas fa-check"></i> System configuration</li>
+                    </ul>
+                </div>
+                <div class="platform-card">
+                    <div class="platform-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3>Cloud Backend</h3>
+                    <p>Secure, scalable infrastructure with 99.9% uptime</p>
+                    <ul class="platform-features">
+                        <li><i class="fas fa-check"></i> Auto-scaling servers</li>
+                        <li><i class="fas fa-check"></i> Daily backups</li>
+                        <li><i class="fas fa-check"></i> SSL encryption</li>
+                        <li><i class="fas fa-check"></i> GDPR compliant</li>
+                        <li><i class="fas fa-check"></i> 24/7 monitoring</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modules Section -->
+    <section class="modules-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Core Modules</span>
+                <h2 class="section-title">Everything You Need, <span class="gradient-text">Nothing You Don't</span></h2>
+                <p class="section-description">Six powerful modules working together to transform your institution</p>
+            </div>
+            <div class="modules-grid">
+                <div class="module-card">
+                    <div class="module-icon attendance">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="module-content">
+                        <h3>Attendance Management</h3>
+                        <p>Mark attendance in 2 minutes with photo verification. Edit within time window, view history, and track patterns.</p>
+                        <div class="module-tags">
+                            <span>Photo Verification</span>
+                            <span>Batch Marking</span>
+                            <span>Geofencing</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-card">
+                    <div class="module-icon leave">
+                        <i class="fas fa-file-signature"></i>
+                    </div>
+                    <div class="module-content">
+                        <h3>Leave Management</h3>
+                        <p>Digital leave applications with document upload, multi-level approval workflow, and real-time status tracking.</p>
+                        <div class="module-tags">
+                            <span>Document Upload</span>
+                            <span>Multi-level Approval</span>
+                            <span>Status Tracking</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-card">
+                    <div class="module-icon reports">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="module-content">
+                        <h3>Reports & Analytics</h3>
+                        <p>Generate instant reports in PDF/Excel. Department comparisons, trend analysis, and custom date ranges.</p>
+                        <div class="module-tags">
+                            <span>PDF Export</span>
+                            <span>Excel Export</span>
+                            <span>Custom Ranges</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-card">
+                    <div class="module-icon notifications">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="module-content">
+                        <h3>Smart Notifications</h3>
+                        <p>Multi-channel alerts for low attendance, leave updates, class cancellations, and announcements.</p>
+                        <div class="module-tags">
+                            <span>Push Notifications</span>
+                            <span>Email Alerts</span>
+                            <span>SMS Support</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-card">
+                    <div class="module-icon syllabus">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div class="module-content">
+                        <h3>Syllabus Management</h3>
+                        <p>Upload syllabus documents, track topics covered per session, and let students download materials.</p>
+                        <div class="module-tags">
+                            <span>Document Upload</span>
+                            <span>Topic Tracking</span>
+                            <span>Student Access</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-card">
+                    <div class="module-icon security">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="module-content">
+                        <h3>Security & Access</h3>
+                        <p>Role-based access control, complete audit logs, data encryption, and compliance-ready architecture.</p>
+                        <div class="module-tags">
+                            <span>Role-based Access</span>
+                            <span>Audit Logs</span>
+                            <span>Encryption</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screenshots Gallery -->
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Screenshots</span>
+                <h2 class="section-title">See ClassPulse <span class="gradient-text">In Action</span></h2>
+                <p class="section-description">Explore the intuitive interface designed for every user role</p>
+            </div>
+            
+            <div class="gallery-tabs">
+                <button class="gallery-tab active" data-role="super_admin">
+                    <i class="fas fa-crown"></i> Super Admin
+                    <span class="count" id="count-super_admin">0</span>
+                </button>
+                <button class="gallery-tab" data-role="department_admin">
+                    <i class="fas fa-user-tie"></i> Dept Admin
+                    <span class="count" id="count-department_admin">0</span>
+                </button>
+                <button class="gallery-tab" data-role="teacher">
+                    <i class="fas fa-chalkboard-teacher"></i> Teacher
+                    <span class="count" id="count-teacher">0</span>
+                </button>
+                <button class="gallery-tab" data-role="student">
+                    <i class="fas fa-user-graduate"></i> Student
+                    <span class="count" id="count-student">0</span>
+                </button>
+            </div>
+
+            <div class="gallery-content active" id="gallery-super_admin">
+                <div class="gallery-grid" id="grid-super_admin">
+                    <div class="gallery-empty">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading screenshots...</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-content" id="gallery-department_admin">
+                <div class="gallery-grid" id="grid-department_admin">
+                    <div class="gallery-empty">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading screenshots...</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-content" id="gallery-teacher">
+                <div class="gallery-grid mobile" id="grid-teacher">
+                    <div class="gallery-empty">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading screenshots...</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-content" id="gallery-student">
+                <div class="gallery-grid mobile" id="grid-student">
+                    <div class="gallery-empty">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading screenshots...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close"><i class="fas fa-times"></i></span>
+        <span class="lightbox-nav prev"><i class="fas fa-chevron-left"></i></span>
+        <img src="" alt="">
+        <span class="lightbox-nav next"><i class="fas fa-chevron-right"></i></span>
+        <div class="lightbox-caption"></div>
+    </div>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Transform Your Institution?</h2>
+            <p>Join 50+ institutions already using ClassPulse. Start your free 30-day trial today.</p>
+            <div class="cta-buttons">
+                <a href="index.html#demo" class="btn-white">
+                    <i class="fas fa-rocket"></i> Start Free Trial
+                </a>
+                <a href="index.html#contact" class="btn-outline-white">
+                    <i class="fas fa-phone"></i> Contact Sales
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <span class="logo-icon"><i class="fas fa-graduation-cap"></i></span>
+                        <span class="logo-text">ClassPulse</span>
+                    </a>
+                    <p>Transforming attendance management for modern educational institutions.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="product-classpulse.html">ClassPulse</a></li>
+                        <li><a href="index.html#features">Features</a></li>
+                        <li><a href="index.html#pricing">Pricing</a></li>
+                        <li><a href="index.html#demo">Free Trial</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="index.html#services">Web Development</a></li>
+                        <li><a href="index.html#services">Android Apps</a></li>
+                        <li><a href="index.html#services">UI/UX Design</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="index.html#contact">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ClassPulse. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Gallery tabs
+            const tabs = document.querySelectorAll('.gallery-tab');
+            const contents = document.querySelectorAll('.gallery-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const role = this.dataset.role;
+                    tabs.forEach(t => t.classList.remove('active'));
+                    contents.forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+                    document.getElementById('gallery-' + role).classList.add('active');
+                });
+            });
+
+            // Load screenshots
+            loadScreenshots();
+
+            // Lightbox
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = lightbox.querySelector('img');
+            const lightboxCaption = lightbox.querySelector('.lightbox-caption');
+            let currentImages = [];
+            let currentIndex = 0;
+
+            document.addEventListener('click', function(e) {
+                const item = e.target.closest('.gallery-item');
+                if (item) {
+                    const img = item.querySelector('img');
+                    const grid = item.closest('.gallery-grid');
+                    currentImages = Array.from(grid.querySelectorAll('.gallery-item img'));
+                    currentIndex = currentImages.indexOf(img);
+                    openLightbox(img.src, img.alt);
+                }
+            });
+
+            function openLightbox(src, caption) {
+                lightboxImg.src = src;
+                lightboxCaption.textContent = caption;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeLightbox() {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            lightbox.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+
+            lightbox.querySelector('.prev').addEventListener('click', e => {
+                e.stopPropagation();
+                currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+                openLightbox(currentImages[currentIndex].src, currentImages[currentIndex].alt);
+            });
+
+            lightbox.querySelector('.next').addEventListener('click', e => {
+                e.stopPropagation();
+                currentIndex = (currentIndex + 1) % currentImages.length;
+                openLightbox(currentImages[currentIndex].src, currentImages[currentIndex].alt);
+            });
+
+            document.addEventListener('keydown', e => {
+                if (!lightbox.classList.contains('active')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') lightbox.querySelector('.prev').click();
+                if (e.key === 'ArrowRight') lightbox.querySelector('.next').click();
+            });
+        });
+
+        async function loadScreenshots() {
+            const roles = ['super_admin', 'department_admin', 'teacher', 'student'];
+            
+            for (const role of roles) {
+                try {
+                    const response = await fetch(`api/screenshots.php?role=${role}`);
+                    const result = await response.json();
+                    
+                    const grid = document.getElementById(`grid-${role}`);
+                    const count = document.getElementById(`count-${role}`);
+                    
+                    if (result.success && result.data?.length > 0) {
+                        count.textContent = result.data.length;
+                        grid.innerHTML = result.data.map(s => `
+                            <figure class="gallery-item">
+                                <img src="${s.image_path}" alt="${s.title}" loading="lazy">
+                                <figcaption>${s.title}</figcaption>
+                            </figure>
+                        `).join('');
+                    } else {
+                        count.textContent = '0';
+                        grid.innerHTML = `<div class="gallery-empty"><i class="fas fa-images"></i><p>No screenshots available</p></div>`;
+                    }
+                } catch (error) {
+                    console.error(`Error loading ${role} screenshots:`, error);
+                    document.getElementById(`grid-${role}`).innerHTML = `<div class="gallery-empty"><i class="fas fa-exclamation-circle"></i><p>Failed to load</p></div>`;
+                }
+            }
+        }
+    </script>
+</body>
+</html>

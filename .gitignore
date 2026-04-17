@@ -1,0 +1,17 @@
+# Environment files
+.env
+
+# Logs
+logs/*.log
+
+# Uploads (keep directory structure)
+uploads/screenshots/*
+!uploads/screenshots/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
